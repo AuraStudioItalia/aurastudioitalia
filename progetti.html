@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aura/Progetti</title>
+    <title>Progetti Aura | App, strumenti e community</title>
+    <meta name="description" content="Scopri i progetti digitali Aura: Nyra, Launchboard, strumenti cloud e servizi per community e creator.">
     <link rel="icon" type="image/png" href="images/aura.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,6 +151,9 @@
         .card p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 25px; flex-grow: 1; }
 
         .btn-explore {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             padding: 10px 25px;
             border-radius: 15px;
             text-decoration: none;
@@ -158,6 +162,12 @@
             color: var(--accent);
             transition: 0.3s;
             width: 100%;
+        }
+
+        .btn-explore.is-disabled {
+            display: block;
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         .card:hover .btn-explore {
@@ -221,73 +231,73 @@
 
     <main class="container">
         <header class="page-header">
-            <h1>I nostri <span style="color: var(--accent)">Servizi</span></h1>
-            <p>Esplora l'ecosistema digitale di Aura. Dalle community ai software di messaggistica, tutto in un unico posto.</p>
+            <h1>Progetti <span style="color: var(--accent)">Aura</span></h1>
+            <p>Trova lo strumento che ti serve: assistenti AI, servizi cloud e progetti per community. Apri una scheda per iniziare a usarlo.</p>
         </header>
 
         <div class="projects-grid">
             <div class="card">
                 <img src="images/services/communitylogo.png" alt="Aura Community">
                 <h2>Aura Community</h2>
-                <p>Il punto di incontro per utenti e appassionati. Unisciti ai nostri gruppi WhatsApp e Telegram.</p>
-                <a href="https://verse.aurastudioitalia.it" class="btn-explore">Esplora</a>
+                <p>Uno spazio per utenti e appassionati per scoprire le iniziative della community Aura.</p>
+                <a href="https://verse.aurastudioitalia.it" class="btn-explore">Scopri la community</a>
             </div>
 
             <div class="card">
               <span class="boost-badge">In evidenza</span>
                 <img src="images/services/aura.jpg" alt="Aura Launchboard">
                 <h2>Aura Launchboard</h2>
-                <p>Tutti i servizi Aura, in un unico posto.</p>
-                <a href="https://apps.aurastudioitalia.it" class="btn-explore">Esplora</a>
+                <p>Accedi ai servizi Aura da un unico punto e gestisci i tuoi strumenti.</p>
+                <a href="https://apps.aurastudioitalia.it" class="btn-explore">Apri Launchboard</a>
             </div>
 
             <div class="card">
                 <img src="images/services/nyra.png" alt="Nyra">
                 <h2>Nyra</h2>
-                <p>Assistente virtuale intelligente basato su GPT-5 per supporto e creatività senza limiti.</p>
-                <a href="httos://nyra.aurastudioitalia.it" class="btn-explore">Esplora</a>
+                <p>Un assistente AI per ricevere supporto e lavorare su idee e contenuti.</p>
+                <a href="https://nyra.aurastudioitalia.it" class="btn-explore">Prova Nyra</a>
             </div>
 
             <div class="card">
                 <img src="images/services/auraverse.png" alt="AuraVerse">
                 <h2>AuraVerse</h2>
-                <p>Il social network di Aura.</p>
-                <a href="httos://verse.aurastudioitalia.it" class="btn-explore">Esplora</a>
+                <p>La piattaforma social dell'ecosistema Aura per connettersi con la community.</p>
+                <a href="https://verse.aurastudioitalia.it" class="btn-explore">Apri AuraVerse</a>
             </div>
 
             <div class="card">
                 <img src="images/services/italianmodbot.png" alt="IMB">
                 <h2>ItalianModerationBOT</h2>
-                <p>La soluzione completa per la moderazione e la gestione di server Discord italiani.</p>
-                <a href="https://imb.aurastudioitalia.it" class="btn-explore">Esplora</a>
+                <p>Un bot per supportare moderazione e gestione dei server Discord italiani.</p>
+                <a href="https://imb.aurastudioitalia.it" class="btn-explore">Scopri il bot</a>
             </div>
 
             <div class="card">
                 <img src="images/services/aurastore.png" alt="Aura Store">
                 <h2>Aura Store</h2>
-                <p>Il market ufficiale dove trovare e scaricare tutti i nostri software gratuitamente.</p>
-                <a href="https://store.aurastudioitalia.it" class="btn-explore">Esplora</a>
+                <p>Il catalogo Aura per trovare e scaricare i software disponibili.</p>
+                <a href="https://store.aurastudioitalia.it" class="btn-explore">Visita lo store</a>
             </div>
 
  <div class="card">
                 <img src="images/services/auradocs.png" alt="Aura Docs">
                 <h2>Aura Docs</h2>
-                <p>Creazione e gestione documenti sincronizzata sul cloud.</p>
-                <a href="https://docs.aurastudioitalia.it" class="btn-explore">Esplora</a>
+                <p>Crea e gestisci documenti con sincronizzazione cloud.</p>
+                <a href="https://docs.aurastudioitalia.it" class="btn-explore">Apri Aura Docs</a>
             </div>
 
 <div class="card">
                 <img src="images/services/auratasks.png" alt="Aura Tasks">
                 <h2>Aura Tasks</h2>
-                <p>Creazione di attività to-do sincronizzata sul cloud.</p>
-                <a href="https://tasks.aurastudioitalia.it" class="btn-explore">Esplora</a>
+                <p>Organizza le attività to-do e ritrovale sincronizzate sul cloud.</p>
+                <a href="https://tasks.aurastudioitalia.it" class="btn-explore">Apri Aura Tasks</a>
             </div>
 
 <div class="card">
                 <img src="images/services/auracalendar.png" alt="Aura Calendar">
                 <h2>Aura Calendar</h2>
-                <p>Creazione e gestione eventi sincronizzata sul cloud.</p>
-                <a href="https://calendar.aurastudioitalia.it" class="btn-explore">Esplora</a>
+                <p>Crea e gestisci eventi con sincronizzazione cloud.</p>
+                <a href="https://calendar.aurastudioitalia.it" class="btn-explore">Apri Aura Calendar</a>
             </div>
 
             <div class="card">
@@ -295,7 +305,7 @@
                 <img src="images/services/aurachat.png" alt="Aura Chat">
                 <h2>Aura Chat</h2>
                 <p>Comunicazione sicura, veloce e privata. Stiamo lavorando per offrirti il meglio.</p>
-                <a href="#" class="btn-explore" style="opacity: 0.5; cursor: not-allowed;">In sviluppo</a>
+                <span class="btn-explore is-disabled" aria-disabled="true">In sviluppo</span>
             </div>
         </div>
     </main>

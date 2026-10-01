@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aura</title>
+    <title>Aura | Strumenti digitali e progetti open source</title>
     <link rel="icon" type="image/png" href="images/aura.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     
-    <meta name="description" content="Aura è un collettivo italiano di giovani sviluppatori che crea soluzioni digitali open source: dashboard, AI assistant e siti su misura.">
+    <meta name="description" content="Scopri Nyra AI, Aura Launchboard e i progetti open source creati dal collettivo italiano Aura.">
     <link rel="canonical" href="https://aurastudioitalia.it/">
 
 
-    <meta property="og:title" content="Aura">
-    <meta property="og:description" content="App e intelligenza artificiale, tutto italiano!">
+    <meta property="og:title" content="Aura | Strumenti digitali e progetti open source">
+    <meta property="og:description" content="Scopri Nyra AI, Aura Launchboard e i progetti open source creati dal collettivo italiano Aura.">
     <meta property="og:image" content="https://aurastudioitalia.it/images/new-aura-banner.png">
     <meta property="og:url" content="https://aurastudioitalia.it/">
     <meta property="og:type" content="website">
@@ -713,6 +713,28 @@
         .stat-value { font-size: 1.8rem; font-weight: 800; color: var(--accent); line-height: 1; }
         .stat-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; font-weight: 400; }
 
+        .why-reasons {
+            display: grid;
+            gap: 16px;
+            list-style: none;
+            margin: 24px 0;
+        }
+        .why-reasons li {
+            display: grid;
+            grid-template-columns: 24px 1fr;
+            align-items: start;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .why-reasons i { color: var(--accent); margin-top: 5px; }
+        .why-reasons strong {
+            display: block;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
         /* ─── Cards ─── */
         .card-grid {
             display: grid;
@@ -1200,12 +1222,11 @@
                     Open Source
                 </a>
             </div>
-            <h1>Senti l'energia di <br><span class="highlight">Aura</span></h1>
-            <p>Siamo un collettivo italiano di giovani sviluppatori. Creiamo soluzioni digitali per connettere persone e semplificare la quotidianità attraverso il software.</p>
+            <h1>Strumenti digitali<br>per semplificare <span class="highlight">ogni giorno</span></h1>
+            <p>Scopri Nyra AI, Aura Launchboard e gli altri progetti open source creati dal collettivo italiano Aura.</p>
             <div class="hero-buttons">
-                <a href="#services" class="btn btn-primary"><i class="fa-solid fa-sparkles"></i> Esplora Progetti</a>
-                <a href="#why-aura" class="btn btn-secondary">Chi Siamo</a>
-                <a href="https://github.com/madebyanto/aura-open-source-project" target="_blank" class="btn btn-github"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="#why-aura" class="btn btn-primary"><i class="fa-solid fa-sparkles"></i> Perchè Aura?</a>
+                <a href="https://discord.gg/JQJyEuufU9" class="btn btn-secondary"><i class="fa-brands fa-discord"></i> Entra nella community</a>
             </div>
             <div class="hero-trust">
                 <div class="hero-trust-item"><i class="fa-solid fa-shield-check"></i> 100% gratuito</div>
@@ -1241,30 +1262,30 @@
             </div>
         </section>
 
-        <!-- Chi Siamo -->
+        <!-- Perché Aura -->
         <section id="why-aura">
             <div class="two-columns reveal">
                 <div class="info-image">
                     <img src="images/aura-grafic-1.png" alt="Visione Aura">
                 </div>
                 <div class="info-text">
-                    <h2>Innovazione guidata dalla <span class="highlight">Passione</span></h2>
-                    <div class="stats-row">
-                        <div>
-                            <div class="stat-value">3+</div>
-                            <div class="stat-label">Anni attivi</div>
-                        </div>
-                        <div>
-                            <div class="stat-value">10+</div>
-                            <div class="stat-label">Progetti</div>
-                        </div>
-                        <div>
-                            <div class="stat-value">🇮🇹</div>
-                            <div class="stat-label">100% italiano</div>
-                        </div>
-                    </div>
-                    <p>Non siamo solo "ragazzi che programmano". Aura è un ecosistema pensato per chi vuole strumenti moderni, sicuri e belli da usare. Unisciti alla nostra community per dare forma al futuro insieme a noi.</p>
-                    <a href="timeline.html" class="btn btn-secondary" style="margin-left: 0;">Leggi la nostra storia</a>
+                    <h2>Perché scegliere <span class="highlight">Aura?</span></h2>
+                    <p>Progetti digitali da esplorare, con trasparenza sul codice e spazio per la community.</p>
+                    <ul class="why-reasons">
+                        <li>
+                            <i class="fa-solid fa-unlock"></i>
+                            <span><strong>Gratuiti, per sempre</strong>Usa i prodotti Aura gratuitamente, per sempre.</span>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-github"></i>
+                            <span><strong>Codice aperto</strong>L'ecosistema è pubblicato con licenza AGPLv3: puoi consultare il codice e contribuire.</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-users"></i>
+                            <span><strong>Costruiti in Italia, insieme</strong>Segui gli aggiornamenti e partecipa alla community Aura su Discord.</span>
+                        </li>
+                    </ul>
+                    <a href="#services" class="btn btn-primary" style="margin-left: 0;"><i class="fa-solid fa-sparkles"></i> Scopri i progetti</a>
                 </div>
             </div>
         </section>
@@ -1535,12 +1556,12 @@
         const toastClose = document.getElementById('toast-close');
         const toastDonate = document.getElementById('toast-donate-btn');
 
-        // Show toast after 6s
+        // Delay the donation prompt so visitors can explore the projects first.
         setTimeout(() => {
             if (!sessionStorage.getItem('toast-dismissed')) {
                 toast.classList.add('show');
             }
-        }, 6000);
+        }, 45000);
 
         toastClose.addEventListener('click', () => {
             toast.classList.remove('show');
