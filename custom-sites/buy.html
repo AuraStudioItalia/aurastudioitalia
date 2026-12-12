@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Configura Ordine | Aura</title>
+    <meta name="robots" content="noindex">
     
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
@@ -707,6 +708,18 @@
         // Resetta il promo se si cambia piano
         resetPromoState();
     }
+
+    // Preseleziona il piano scelto nella pagina dei prezzi
+    try {
+        const piano = sessionStorage.getItem('aura-piano');
+        if (piano) {
+            const sel = document.getElementById('plan');
+            if (Array.from(sel.options).some(o => o.value === piano)) {
+                sel.value = piano;
+                updatePlanPreview();
+            }
+        }
+    } catch (e) {}
 
     // ─── Promo code ───
     function resetPromoState() {
