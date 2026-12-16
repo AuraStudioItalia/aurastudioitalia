@@ -1,0 +1,7 @@
+# GitHub Pages pubblica i file così come sono: i sorgenti in _src/ sono esclusi
+# automaticamente (le cartelle che iniziano con "_" non vengono pubblicate).
+exclude:
+  - build.mjs
+  - package.json
+  - README.md
+  - LICENSE

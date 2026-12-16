@@ -1,0 +1,153 @@
+/* =========================================================
+   Movimento espressivo: ripple, comparse a cascata, transizioni
+   tra pagine e animazioni legate allo scroll.
+   Tutto si spegne con "riduci movimento" (vedi 02-base.css).
+   ========================================================= */
+
+/* Comparsa a cascata (l'indice --stagger è impostato dal JS) */
+.js .reveal { transition-delay: calc(var(--stagger, 0) * 70ms); }
+
+/* Ripple */
+.btn, .icon-btn, .card-link, .nav-bar-link, .drawer-link, .tab { overflow: hidden; }
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.16;
+  transform: scale(0);
+  pointer-events: none;
+  animation: ripple-grow 550ms var(--md-sys-motion-easing-emphasized-decelerate) forwards;
+  transition: opacity 400ms linear;
+}
+.ripple.is-leaving { opacity: 0; }
+@keyframes ripple-grow { to { transform: scale(1); } }
+
+/* Luce che segue il puntatore sulle card */
+@media (hover: hover) {
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent), transparent 60%);
+    opacity: 0;
+    transition: opacity 300ms linear;
+    pointer-events: none;
+  }
+  .card:hover::after { opacity: 1; }
+}
+
+/* Entrata delle intestazioni: ogni riga sale con una molla */
+.home-hero-copy > *,
+.page-hero-copy > *,
+.message > *,
+.auth-intro > *,
+.order-head > * {
+  animation: rise var(--md-sys-motion-duration-slow) var(--md-sys-motion-spring-spatial) both;
+}
+:is(.home-hero-copy, .page-hero-copy, .message, .auth-intro, .order-head) > :nth-child(2) { animation-delay: 70ms; }
+:is(.home-hero-copy, .page-hero-copy, .message, .auth-intro, .order-head) > :nth-child(3) { animation-delay: 140ms; }
+:is(.home-hero-copy, .page-hero-copy, .message, .auth-intro, .order-head) > :nth-child(4) { animation-delay: 210ms; }
+:is(.home-hero-copy, .page-hero-copy, .message, .auth-intro, .order-head) > :nth-child(5) { animation-delay: 280ms; }
+:is(.home-hero-copy, .page-hero-copy, .message, .auth-intro, .order-head) > :nth-child(n+6) { animation-delay: 350ms; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Forma dell'intestazione: entra ruotando e "rimbalza" */
+.page-hero-art, .message-art, .hero-stage {
+  animation: pop-in 900ms var(--md-sys-motion-spring-spatial) 120ms both;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.6) rotate(-25deg); }
+  to { opacity: 1; transform: none; }
+}
+.hero-shape-icon .icon { animation: icon-bob 6s ease-in-out 1s infinite; }
+@keyframes icon-bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-8px) rotate(-4deg); }
+}
+
+/* Testo in gradiente che scorre lentamente */
+.grad {
+  background-image: linear-gradient(100deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary), var(--aura-brand), var(--md-sys-color-primary));
+  background-size: 300% 100%;
+  animation: grad-flow 8s ease-in-out infinite;
+}
+@keyframes grad-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Pulsanti pieni: piccolo sollevamento al passaggio */
+@media (hover: hover) {
+  .btn-filled:hover, .btn-tonal:hover, .btn-inverse:hover { transform: translateY(-2px); }
+  .btn .icon:last-child:not(:first-child) { transition: transform var(--md-sys-motion-duration-fast) var(--md-sys-motion-spring-spatial); }
+  .btn:hover .icon:last-child:not(:first-child) { transform: translateX(4px); }
+}
+
+/* Domande frequenti: apertura morbida (dove supportato) */
+:root { interpolate-size: allow-keywords; }
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size var(--md-sys-motion-duration-default) var(--md-sys-motion-spring-standard), content-visibility var(--md-sys-motion-duration-default) allow-discrete;
+}
+.faq-item[open]::details-content { block-size: auto; }
+
+/* Pannelli a schede: il contenuto nuovo entra scivolando */
+.is-entering { animation: panel-in var(--md-sys-motion-duration-default) var(--md-sys-motion-spring-spatial); }
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Barra di avanzamento della lettura (animazione legata allo scroll) */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  height: 4px;
+  background: linear-gradient(90deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: progress-grow linear both; animation-timeline: scroll(root); }
+}
+@keyframes progress-grow { to { transform: scaleX(1); } }
+
+/* Linea del tempo che si "disegna" mentre scorri */
+@supports (animation-timeline: view()) {
+  .timeline { view-timeline: --timeline block; }
+  .timeline::before {
+    transform-origin: top;
+    animation: draw-line linear both;
+    animation-timeline: --timeline;
+    animation-range: entry 10% cover 70%;
+  }
+}
+@keyframes draw-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.js .timeline-item.reveal .timeline-dot { transform: scale(0); transition: transform var(--md-sys-motion-duration-slow) var(--md-sys-motion-spring-spatial) 150ms; }
+.js .timeline-item.reveal.is-visible .timeline-dot { transform: none; }
+
+/* Transizioni tra pagine (browser compatibili) */
+@view-transition { navigation: auto; }
+.top-bar { view-transition-name: top-bar; }
+.site-footer { view-transition-name: footer; }
+::view-transition-old(root) { animation: vt-out 180ms var(--md-sys-motion-easing-standard) both; }
+::view-transition-new(root) { animation: vt-in 420ms var(--md-sys-motion-spring-standard) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .grad { animation: none; }
+  .js .timeline-item.reveal .timeline-dot { transform: none; }
+  .scroll-progress { display: none; }
+}
+
+.btn:active, .btn-filled:active, .btn-tonal:active, .btn-inverse:active { transform: scale(0.97); }

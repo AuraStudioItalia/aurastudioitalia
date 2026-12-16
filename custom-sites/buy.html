@@ -1,903 +1,220 @@
 <!DOCTYPE html>
+<!-- File generato da build.mjs: modifica i sorgenti in _src/ e poi esegui `npm run build`. -->
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Configura Ordine | Aura</title>
-    <meta name="robots" content="noindex">
-    
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://myauraid-f03c6.firebaseapp.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191119" media="(prefers-color-scheme: dark)">
+<title>Completa l&#39;ordine del tuo sito web | Aura</title>
+<meta name="description" content="Scegli il piano, applica un codice sconto e conferma l&#39;ordine del tuo sito web Aura.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/jpeg" href="/images/aura.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;icon_names=apps,arrow_back,arrow_forward,arrow_outward,auto_awesome,balance,block,bolt,calendar_month,campaign,cancel,celebration,chat,check,check_circle,close,code,construction,content_copy,devices,diversity_3,dns,eco,emergency,error,expand_more,favorite,forum,gavel,groups,handshake,help,history,home,language,layers,lightbulb,lock,login,mail,menu,money_off,palette,payments,person_add,progress_activity,request_quote,rocket_launch,schedule,school,search,sell,send,share,shield_person,star,storefront,support_agent,timer_off,verified,verified_user,visibility_off,volunteer_activism,warning,waving_hand,work,workspace_premium&amp;display=block">
+<link rel="stylesheet" href="/assets/css/aura.css?v=33fd859c">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta property="og:title" content="Completa l&#39;ordine del tuo sito web | Aura">
+<meta property="og:description" content="Scegli il piano, applica un codice sconto e conferma l&#39;ordine del tuo sito web Aura.">
+<meta property="og:image" content="https://aurastudioitalia.it/images/og-aura.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il logo Aura circondato dalle icone di Nyra, Docs, Tasks e Calendar">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Aura Studio Italia">
+<meta property="og:url" content="https://aurastudioitalia.it/custom-sites/buy.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 
-    <style>
-        :root {
-            --bg: #0b0b0e;
-            --card-bg: rgba(22, 22, 27, 0.9);
-            --accent: #F05BFF;
-            --accent-soft: rgba(240, 91, 255, 0.12);
-            --accent-glow: rgba(240, 91, 255, 0.25);
-            --border: rgba(255, 255, 255, 0.07);
-            --border-accent: rgba(240, 91, 255, 0.25);
-            --text: #ffffff;
-            --muted: #a1a1a6;
-            --gradient: linear-gradient(135deg, #F05BFF 0%, #7000FF 100%);
-            --success: #30d158;
-            --error: #ff6b6b;
-        }
+<script src="/assets/js/app.js?v=7e910ad7" defer></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js" defer></script>
+<script src="/assets/js/firebase-init.js?v=8ff4e399" defer></script>
+<script src="/assets/js/buy.js?v=1c2ae9f2" defer></script>
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'Poppins', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            position: relative;
-        }
-
-        /* ─── Background ─── */
-        .bg-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(120px);
-            pointer-events: none;
-            z-index: 0;
-        }
-        .orb-1 {
-            width: 500px; height: 500px;
-            background: radial-gradient(circle, rgba(240,91,255,0.18), transparent 70%);
-            top: -150px; left: -150px;
-            animation: drift 18s ease-in-out infinite alternate;
-        }
-        .orb-2 {
-            width: 400px; height: 400px;
-            background: radial-gradient(circle, rgba(112,0,255,0.12), transparent 70%);
-            bottom: -100px; right: -100px;
-            animation: drift 24s ease-in-out infinite alternate-reverse;
-        }
-        @keyframes drift {
-            from { transform: translate(0,0); }
-            to   { transform: translate(30px, 20px); }
-        }
-
-        .bg-grid {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            background-image:
-                linear-gradient(rgba(240,91,255,0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(240,91,255,0.04) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 100%);
-            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 100%);
-        }
-
-        /* ─── Card ─── */
-        .order-container {
-            position: relative;
-            z-index: 1;
-            background: var(--card-bg);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            width: 90%;
-            max-width: 460px;
-            padding: 44px 40px;
-            border-radius: 32px;
-            border: 1px solid var(--border);
-            box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
-        }
-
-        /* ─── Progress bar ─── */
-        .progress-bar {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 36px;
-        }
-        .progress-dot {
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: var(--border);
-            transition: all 0.4s ease;
-            flex-shrink: 0;
-        }
-        .progress-dot.active { background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
-        .progress-dot.done { background: var(--accent); opacity: 0.4; }
-        .progress-line {
-            flex: 1; height: 1px;
-            background: var(--border);
-            position: relative;
-            overflow: hidden;
-        }
-        .progress-line::after {
-            content: '';
-            position: absolute;
-            left: 0; top: 0;
-            height: 100%;
-            background: var(--accent);
-            width: 0%;
-            transition: width 0.5s ease;
-        }
-        .progress-line.filled::after { width: 100%; }
-
-        /* ─── Steps ─── */
-        .step { display: none; }
-        .step.active {
-            display: block;
-            animation: fadeUp 0.45s ease both;
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(14px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ─── Step header ─── */
-        .step-icon {
-            width: 52px; height: 52px;
-            border-radius: 16px;
-            background: var(--gradient);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-        }
-        .step-icon i { color: white; }
-
-        h2 {
-            font-weight: 800;
-            font-size: 1.6rem;
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-        }
-        .step-desc {
-            color: var(--muted);
-            font-size: 0.875rem;
-            font-weight: 300;
-            margin-bottom: 28px;
-            line-height: 1.6;
-        }
-
-        /* ─── Select ─── */
-        .select-wrapper {
-            position: relative;
-            margin-bottom: 20px;
-        }
-        .select-wrapper::after {
-            content: '\f078';
-            font-family: 'Font Awesome 6 Free';
-            font-weight: 900;
-            position: absolute;
-            right: 18px; top: 50%;
-            transform: translateY(-50%);
-            color: var(--muted);
-            font-size: 0.75rem;
-            pointer-events: none;
-        }
-        select {
-            width: 100%;
-            padding: 15px 44px 15px 18px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            color: white;
-            font-size: 0.9rem;
-            font-family: 'Poppins', sans-serif;
-            outline: none;
-            appearance: none;
-            -webkit-appearance: none;
-            transition: border-color 0.25s;
-            cursor: pointer;
-        }
-        select:focus { border-color: var(--border-accent); }
-        select option { background: #1a1a1f; color: white; }
-        select optgroup { color: var(--muted); }
-
-        /* ─── Selected plan preview ─── */
-        .plan-preview {
-            background: var(--accent-soft);
-            border: 1px solid var(--border-accent);
-            border-radius: 14px;
-            padding: 14px 18px;
-            margin-bottom: 20px;
-            display: none;
-            align-items: center;
-            gap: 12px;
-        }
-        .plan-preview.visible { display: flex; }
-        .plan-preview-icon {
-            width: 36px; height: 36px;
-            border-radius: 10px;
-            background: var(--gradient);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.9rem;
-            flex-shrink: 0;
-        }
-        .plan-preview-text { flex: 1; text-align: left; }
-        .plan-preview-name { font-size: 0.875rem; font-weight: 600; }
-        .plan-preview-price { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
-
-        /* ─── Promo code input ─── */
-        .promo-input-wrapper {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-        .promo-input {
-            flex: 1;
-            padding: 14px 18px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            color: white;
-            font-size: 0.9rem;
-            font-family: 'Poppins', sans-serif;
-            outline: none;
-            transition: border-color 0.25s;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-        .promo-input::placeholder { text-transform: none; letter-spacing: normal; color: var(--muted); }
-        .promo-input:focus { border-color: var(--border-accent); }
-        .promo-input.valid   { border-color: rgba(48, 209, 88, 0.5); }
-        .promo-input.invalid { border-color: rgba(255, 107, 107, 0.5); }
-
-        .btn-check-promo {
-            padding: 14px 18px;
-            border-radius: 14px;
-            border: 1px solid var(--border-accent);
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s;
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .btn-check-promo:hover { background: rgba(240,91,255,0.2); }
-        .btn-check-promo:disabled { opacity: 0.5; cursor: not-allowed; }
-        .btn-check-promo .spinner {
-            width: 14px; height: 14px;
-            border: 2px solid rgba(240,91,255,0.3);
-            border-top-color: var(--accent);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            display: none;
-        }
-        .btn-check-promo.loading .spinner { display: block; }
-        .btn-check-promo.loading .btn-check-icon { display: none; }
-
-        /* ─── Promo feedback ─── */
-        .promo-feedback {
-            border-radius: 12px;
-            padding: 12px 16px;
-            font-size: 0.82rem;
-            font-weight: 400;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 16px;
-            line-height: 1.5;
-        }
-        .promo-feedback.show { display: flex; }
-        .promo-feedback.success {
-            background: rgba(48, 209, 88, 0.08);
-            border: 1px solid rgba(48, 209, 88, 0.25);
-            color: #30d158;
-        }
-        .promo-feedback.error {
-            background: rgba(255, 107, 107, 0.08);
-            border: 1px solid rgba(255, 107, 107, 0.2);
-            color: var(--error);
-        }
-        .promo-feedback i { font-size: 0.9rem; flex-shrink: 0; }
-
-        /* ─── Skip promo link ─── */
-        .skip-link {
-            display: block;
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.78rem;
-            cursor: pointer;
-            margin-top: 12px;
-            transition: color 0.2s;
-            text-decoration: none;
-        }
-        .skip-link:hover { color: var(--text); }
-
-        /* ─── Data box ─── */
-        .data-box {
-            background: rgba(0,0,0,0.3);
-            border: 1px solid var(--border-accent);
-            border-radius: 18px;
-            padding: 20px;
-            margin-bottom: 24px;
-            text-align: left;
-        }
-        .data-box-title {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 14px;
-        }
-        .data-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            padding: 9px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-            color: var(--muted);
-        }
-        .data-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .data-item-label { font-weight: 300; }
-        .data-item-value { color: var(--text); font-weight: 600; font-size: 0.82rem; max-width: 200px; text-align: right; overflow: hidden; text-overflow: ellipsis; }
-        .data-item-value.uid { color: var(--muted); font-size: 0.72rem; font-family: monospace; }
-        .data-item-value.plan-value { color: var(--accent); }
-
-        /* ─── Price summary in data box ─── */
-        .price-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 9px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-            font-size: 0.85rem;
-            color: var(--muted);
-        }
-        .price-row:last-child { border-bottom: none; padding-bottom: 0; }
-        .price-original {
-            color: var(--muted);
-            text-decoration: line-through;
-            font-size: 0.78rem;
-        }
-        .price-discount-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            background: rgba(48, 209, 88, 0.1);
-            border: 1px solid rgba(48, 209, 88, 0.25);
-            color: #30d158;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 20px;
-            margin-left: 6px;
-        }
-        .price-final {
-            color: #30d158;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-        .price-full {
-            color: var(--accent);
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-
-        /* ─── Buttons ─── */
-        .btn {
-            width: 100%;
-            padding: 15px;
-            border-radius: 50px;
-            border: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.25s;
-            margin-top: 10px;
-            font-family: 'Poppins', sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .btn-primary {
-            background: var(--gradient);
-            color: white;
-            box-shadow: 0 8px 24px var(--accent-glow);
-        }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px var(--accent-glow); }
-        .btn-primary:active { transform: translateY(0); }
-
-        .btn-ghost {
-            background: transparent;
-            color: var(--muted);
-            border: 1px solid var(--border);
-        }
-        .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); }
-
-        .btn-danger {
-            background: transparent;
-            color: #ff6b6b;
-            border: 1px solid rgba(255,107,107,0.2);
-        }
-        .btn-danger:hover { background: rgba(255,107,107,0.08); border-color: rgba(255,107,107,0.35); }
-
-        /* ─── Loader ─── */
-        .loader-wrapper { text-align: center; padding: 20px 0; }
-        .loader {
-            width: 48px; height: 48px;
-            border-radius: 50%;
-            border: 3px solid rgba(255,255,255,0.07);
-            border-top-color: var(--accent);
-            animation: spin 0.9s linear infinite;
-            margin: 24px auto;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .loader-text { color: var(--muted); font-size: 0.85rem; font-weight: 300; }
-
-        /* ─── Success ─── */
-        .success-wrapper { text-align: center; padding: 10px 0; display: none; }
-        .success-icon {
-            width: 72px; height: 72px;
-            border-radius: 50%;
-            background: rgba(48, 209, 88, 0.1);
-            border: 1px solid rgba(48, 209, 88, 0.25);
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 1.8rem;
-            color: var(--success);
-            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-        }
-        @keyframes popIn {
-            from { transform: scale(0.5); opacity: 0; }
-            to   { transform: scale(1); opacity: 1; }
-        }
-        .success-wrapper h2 { margin-bottom: 10px; }
-        .success-wrapper .step-desc { margin-bottom: 28px; }
-
-        /* ─── Back link ─── */
-        .back-link {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--muted);
-            font-size: 0.78rem;
-            text-decoration: none;
-            margin-bottom: 28px;
-            transition: color 0.2s;
-            width: fit-content;
-        }
-        .back-link:hover { color: var(--text); }
-    </style>
 </head>
 <body>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
-    <div class="bg-grid"></div>
+  <header class="top-bar" id="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand" href="/" aria-label="Aura, vai alla home">
+        <img src="/images/aura.jpg" width="40" height="40" alt="">
+        <span class="brand-name">Aura</span>
+      </a>
+      <nav class="nav-bar" aria-label="Navigazione principale">
+        <ul role="list">
+          <li><a class="nav-bar-link" href="/"><span class="icon" aria-hidden="true">home</span><span>Home</span></a></li><li><a class="nav-bar-link" href="/progetti.html"><span class="icon" aria-hidden="true">apps</span><span>App e progetti</span></a></li><li><a class="nav-bar-link is-active" href="/custom-sites/index.html" aria-current="page"><span class="icon icon-filled" aria-hidden="true">language</span><span>Siti web</span></a></li><li><a class="nav-bar-link" href="/staff.html"><span class="icon" aria-hidden="true">groups</span><span>Chi siamo</span></a></li><li><a class="nav-bar-link" href="/timeline.html"><span class="icon" aria-hidden="true">history</span><span>La storia</span></a></li><li><a class="nav-bar-link" href="/dona.html"><span class="icon" aria-hidden="true">favorite</span><span>Dona</span></a></li><li><a class="nav-bar-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+        </ul>
+      </nav>
+      <div class="top-bar-actions">
+        <a class="btn btn-filled btn-s top-cta" href="https://apps.aurastudioitalia.it"><span class="btn-label">Inizia gratis</span></a>
+        <button type="button" class="icon-btn icon-btn-standard" id="menu-open" aria-label="Apri il menu" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><span class="icon" aria-hidden="true">menu</span></button>
+      </div>
+    </div>
+  </header>
 
-    <div class="order-container">
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <p class="title-l" id="drawer-title">Menu</p>
+      <button type="button" class="icon-btn icon-btn-standard" id="menu-close" aria-label="Chiudi il menu"><span class="icon" aria-hidden="true">close</span></button>
+    </div>
+    <nav aria-label="Menu completo">
+      <ul role="list" class="drawer-list">
+        <li><a class="drawer-link" href="/"><span class="icon" aria-hidden="true">home</span><span>Home</span></a></li><li><a class="drawer-link" href="/progetti.html"><span class="icon" aria-hidden="true">apps</span><span>App e progetti</span></a></li><li><a class="drawer-link is-active" href="/custom-sites/index.html" aria-current="page"><span class="icon icon-filled" aria-hidden="true">language</span><span>Siti web</span></a></li><li><a class="drawer-link" href="/staff.html"><span class="icon" aria-hidden="true">groups</span><span>Chi siamo</span></a></li><li><a class="drawer-link" href="/timeline.html"><span class="icon" aria-hidden="true">history</span><span>La storia</span></a></li><li><a class="drawer-link" href="/dona.html"><span class="icon" aria-hidden="true">favorite</span><span>Dona</span></a></li><li><a class="drawer-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+      </ul>
+      <hr class="divider">
+      <p class="drawer-label">Altro</p>
+      <ul role="list" class="drawer-list">
+        <li><a class="drawer-link" href="/staffapp.html"><span class="icon" aria-hidden="true">work</span><span>Lavora con noi</span></a></li><li><a class="drawer-link" href="https://discord.gg/JQJyEuufU9"><span class="icon" aria-hidden="true">forum</span><span>Community su Discord</span></a></li><li><a class="drawer-link" href="https://github.com/AuraStudioItalia"><span class="icon" aria-hidden="true">code</span><span>Codice su GitHub</span></a></li><li><a class="drawer-link" href="https://privacy.aurastudioitalia.it"><span class="icon" aria-hidden="true">shield_person</span><span>Centro Privacy</span></a></li>
+      </ul>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn btn-filled btn-m" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">rocket_launch</span><span class="btn-label">Inizia gratis</span></a>
+    </div>
+  </dialog>
+<main id="contenuto" tabindex="-1">
 
-        <a href="index.html" class="back-link">
-            <i class="fa-solid fa-arrow-left"></i> Torna ai piani
-        </a>
-
-        <!-- Progress: 4 step ora -->
-        <div class="progress-bar" id="progress-bar">
-            <div class="progress-dot active" id="dot-1"></div>
-            <div class="progress-line" id="line-1"></div>
-            <div class="progress-dot" id="dot-2"></div>
-            <div class="progress-line" id="line-2"></div>
-            <div class="progress-dot" id="dot-3"></div>
-            <div class="progress-line" id="line-3"></div>
-            <div class="progress-dot" id="dot-4"></div>
-        </div>
-
-        <!-- Step 1: Piano -->
-        <div class="step active" id="step1">
-            <div class="step-icon"><i class="fa-solid fa-bolt"></i></div>
-            <h2>Scegli il Piano</h2>
-            <p class="step-desc">Seleziona la soluzione più adatta alle tue esigenze.</p>
-
-            <div class="select-wrapper">
-                <select id="plan" onchange="updatePlanPreview()">
-                    <option value="" disabled selected>Seleziona un piano...</option>
-                    <optgroup label="🔥 Professionale">
-                        <option value="Normal Base" data-price="50">Normal Base — 50€</option>
-                        <option value="Normal Standard" data-price="70">Normal Standard — 70€</option>
-                        <option value="Normal Premium" data-price="100">Normal Premium — 100€</option>
-                    </optgroup>
-                    <optgroup label="💸 Budget">
-                        <option value="Budget Base" data-price="20">Budget Base — 20€</option>
-                        <option value="Budget Standard" data-price="35">Budget Standard — 35€</option>
-                        <option value="Budget Premium" data-price="50">Budget Premium — 50€</option>
-                    </optgroup>
-                </select>
-            </div>
-
-            <div class="plan-preview" id="plan-preview">
-                <div class="plan-preview-icon"><i class="fa-solid fa-check" style="color:white;"></i></div>
-                <div class="plan-preview-text">
-                    <div class="plan-preview-name" id="preview-name">—</div>
-                    <div class="plan-preview-price" id="preview-price">—</div>
-                </div>
-            </div>
-
-            <button class="btn btn-primary" onclick="goToStep(2)">
-                Continua <i class="fa-solid fa-arrow-right"></i>
-            </button>
-        </div>
-
-        <!-- Step 2: Codice Promozionale -->
-        <div class="step" id="step2">
-            <div class="step-icon"><i class="fa-solid fa-tag"></i></div>
-            <h2>Codice Promo</h2>
-            <p class="step-desc">Hai un codice sconto? Inseriscilo qui. Puoi anche saltare questo passaggio.</p>
-
-            <div class="promo-input-wrapper">
-                <input
-                    type="text"
-                    class="promo-input"
-                    id="promo-code"
-                    placeholder="Es. AURA2026"
-                    maxlength="20"
-                    oninput="resetPromoState()"
-                />
-                <button class="btn-check-promo" id="btn-check-promo" onclick="checkPromoCode()">
-                    <span class="spinner"></span>
-                    <i class="fa-solid fa-magnifying-glass btn-check-icon"></i>
-                    Verifica
-                </button>
-            </div>
-
-            <div class="promo-feedback" id="promo-feedback"></div>
-
-            <button class="btn btn-primary" id="btn-promo-continue" onclick="goToStep(3)" style="margin-top:4px;">
-                Continua <i class="fa-solid fa-arrow-right"></i>
-            </button>
-            <button class="btn btn-ghost" onclick="goToStep(1)">
-                <i class="fa-solid fa-arrow-left"></i> Modifica piano
-            </button>
-            <a class="skip-link" onclick="skipPromo()">
-                Salta, procedi senza sconto →
-            </a>
-        </div>
-
-        <!-- Step 3: Riepilogo -->
-        <div class="step" id="step3">
-            <div class="step-icon"><i class="fa-solid fa-user-check"></i></div>
-            <h2>Riepilogo Ordine</h2>
-            <p class="step-desc">Verifica i tuoi dati prima di confermare. Saranno inviati al team Aura.</p>
-
-            <div class="data-box">
-                <div class="data-box-title">Dati cliente</div>
-                <div class="data-item">
-                    <span class="data-item-label">Nome</span>
-                    <span class="data-item-value" id="display-name">—</span>
-                </div>
-                <div class="data-item">
-                    <span class="data-item-label">Cognome</span>
-                    <span class="data-item-value" id="display-surname">—</span>
-                </div>
-                <div class="data-item">
-                    <span class="data-item-label">Email</span>
-                    <span class="data-item-value" id="display-email">—</span>
-                </div>
-                <div class="data-item">
-                    <span class="data-item-label">Aura UID</span>
-                    <span class="data-item-value uid" id="display-uid">—</span>
-                </div>
-                <div class="data-item">
-                    <span class="data-item-label">Piano selezionato</span>
-                    <span class="data-item-value plan-value" id="display-plan">—</span>
-                </div>
-            </div>
-
-            <div class="data-box" id="price-box">
-                <div class="data-box-title">Riepilogo prezzi</div>
-                <div class="price-row">
-                    <span style="font-weight:300; color:var(--muted);">Prezzo base</span>
-                    <span id="summary-base-price" style="color:var(--text); font-weight:600; font-size:0.85rem;">—</span>
-                </div>
-                <div class="price-row" id="discount-row" style="display:none;">
-                    <span style="font-weight:300; color:var(--muted);">
-                        Sconto
-                        <span class="price-discount-badge" id="discount-badge">—</span>
-                    </span>
-                    <span id="summary-discount" style="color:#30d158; font-weight:600; font-size:0.85rem;">—</span>
-                </div>
-                <div class="price-row" style="border-top: 1px solid rgba(255,255,255,0.07); padding-top:13px; margin-top:4px;">
-                    <span style="font-weight:600; color:var(--text);">Totale</span>
-                    <span id="summary-total" class="price-full">—</span>
-                </div>
-            </div>
-
-            <button class="btn btn-primary" onclick="submitRequest()">
-                <i class="fa-solid fa-paper-plane"></i> Conferma Ordine
-            </button>
-            <button class="btn btn-ghost" onclick="goToStep(2)">
-                <i class="fa-solid fa-arrow-left"></i> Modifica promo
-            </button>
-            <button class="btn btn-danger" onclick="window.location.href='index.html'">
-                Annulla
-            </button>
-        </div>
-
-        <!-- Step 4: Elaborazione / Successo -->
-        <div class="step" id="step4">
-            <div class="loader-wrapper" id="loading">
-                <div class="step-icon" style="margin: 0 auto 20px;"><i class="fa-solid fa-rocket"></i></div>
-                <h2>Elaborazione...</h2>
-                <div class="loader"></div>
-                <p class="loader-text">Stiamo inviando il tuo ordine al team Aura.</p>
-            </div>
-
-            <div class="success-wrapper" id="success">
-                <div class="success-icon"><i class="fa-solid fa-check"></i></div>
-                <h2>Richiesta Ricevuta!</h2>
-                <p class="step-desc">Il team Aura ha preso in carico il tuo ordine.<br>Ti contatteremo presto via email!</p>
-                <button class="btn btn-primary" onclick="window.location.href='/index.html'">
-                    <i class="fa-solid fa-house"></i> Vai al sito
-                </button>
-            </div>
-        </div>
-
+  <section class="order wrap" aria-labelledby="order-title">
+    <div class="order-head">
+      <a class="btn btn-text btn-s" href="/custom-sites/index.html"><span class="icon" aria-hidden="true">arrow_back</span><span class="btn-label">Torna ai piani</span></a>
+      <h1 class="headline" id="order-title">Completa il tuo ordine</h1>
+      <p class="order-progress-label" id="order-progress-label" aria-live="polite">Passo 1 di 4: scegli il piano</p>
+      <div class="progress" role="progressbar" aria-labelledby="order-progress-label" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+        <div class="progress-bar" id="order-progress"></div>
+      </div>
     </div>
 
-<script>
-    const firebaseConfig = {
-        apiKey: "AIzaSyDsrHAtIh5bsYDHa1wz0LMcmciChAoRikU",
-        authDomain: "myauraid-f03c6.firebaseapp.com",
-        projectId: "myauraid-f03c6",
-        storageBucket: "myauraid-f03c6.appspot.com",
-        messagingSenderId: "190478237725",
-        appId: "1:190478237725:web:0d39907473f511b85a06f4"
-    };
+    <div class="order-card card card-high">
+      <!-- Passo 1: piano -->
+      <div class="order-step" id="step1" data-label="scegli il piano">
+        <h2 class="title-l" tabindex="-1">Scegli il piano</h2>
+        <p class="order-desc">Seleziona la soluzione più adatta a te. Puoi confrontare i piani nella <a href="/custom-sites/index.html#piani">pagina dei prezzi</a>.</p>
+        <div class="field">
+          <label class="field-label" for="plan">Piano</label>
+          <select class="field-input" id="plan" required aria-describedby="plan-error">
+            <option value="" disabled selected>Seleziona un piano</option>
 
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
+            <optgroup label="Piani Normal">
+              <option value="Normal Base" data-price="50">Normal Base, 50 €</option><option value="Normal Standard" data-price="70">Normal Standard, 70 €</option><option value="Normal Premium" data-price="100">Normal Premium, 100 €</option>
+            </optgroup>
+            <optgroup label="Piani Budget">
+              <option value="Budget Base" data-price="20">Budget Base, 20 €</option><option value="Budget Standard" data-price="35">Budget Standard, 35 €</option><option value="Budget Premium" data-price="50">Budget Premium, 50 €</option>
+            </optgroup>
+          </select>
+          <p class="status" id="plan-error" role="alert"></p>
+        </div>
+        <div class="order-actions">
+          <button class="btn btn-filled btn-l" type="button" data-go="2"><span class="btn-label">Continua</span><span class="icon" aria-hidden="true">arrow_forward</span></button>
+        </div>
+      </div>
 
-    let orderData = {};
-    // Promo state
-    let promoState = {
-        code: null,       // codice usato (null = nessuno)
-        offPercent: 0,    // 0 = nessuno sconto
-        valid: false
-    };
+      <!-- Passo 2: codice sconto -->
+      <div class="order-step" id="step2" data-label="codice sconto" hidden>
+        <h2 class="title-l" tabindex="-1">Hai un codice sconto?</h2>
+        <p class="order-desc">Se hai un codice promozionale inseriscilo qui e premi "Verifica". Altrimenti continua senza sconto.</p>
+        <div class="field">
+          <label class="field-label" for="promo-code">Codice sconto (facoltativo)</label>
+          <div class="promo-row">
+            <input class="field-input" type="text" id="promo-code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="promo-feedback">
+            <button class="btn btn-tonal btn-l" type="button" id="btn-check-promo"><span class="icon" aria-hidden="true">search</span><span class="btn-label">Verifica</span></button>
+          </div>
+          <p class="status" id="promo-feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="order-actions">
+          <button class="btn btn-filled btn-l" type="button" data-go="3"><span class="btn-label">Continua</span><span class="icon" aria-hidden="true">arrow_forward</span></button>
+          <button class="btn btn-text btn-m" type="button" data-go="1"><span class="icon" aria-hidden="true">arrow_back</span><span class="btn-label">Cambia piano</span></button>
+        </div>
+      </div>
 
-    // ─── Auth ───
-    auth.onAuthStateChanged(user => {
-        if (!user) { window.location.href = '/index.html'; return; }
-        db.collection('users').doc(user.uid).get().then(doc => {
-            if (doc.exists) {
-                const data = doc.data();
-                orderData = { uid: user.uid, nome: data.nome, cognome: data.cognome, email: user.email };
-                document.getElementById('display-name').textContent    = data.nome;
-                document.getElementById('display-surname').textContent = data.cognome;
-                document.getElementById('display-email').textContent   = user.email;
-                document.getElementById('display-uid').textContent     = user.uid.substring(0, 16) + '...';
-            }
-        });
-    });
+      <!-- Passo 3: riepilogo -->
+      <div class="order-step" id="step3" data-label="riepilogo" hidden>
+        <h2 class="title-l" tabindex="-1">Controlla il riepilogo</h2>
+        <p class="order-desc">Verifica i dati prima di confermare: li invieremo al team Aura, che ti contatterà via email per i dettagli e il pagamento.</p>
+        <dl class="summary">
+          <div><dt>Nome</dt><dd id="display-name">…</dd></div>
+          <div><dt>Cognome</dt><dd id="display-surname">…</dd></div>
+          <div><dt>Email</dt><dd id="display-email">…</dd></div>
+          <div><dt>Piano</dt><dd id="display-plan">…</dd></div>
+        </dl>
+        <dl class="summary summary-price">
+          <div><dt>Prezzo del piano</dt><dd id="summary-base-price">…</dd></div>
+          <div id="discount-row" hidden><dt>Sconto <span class="chip chip-success" id="discount-badge"></span></dt><dd id="summary-discount">…</dd></div>
+          <div class="summary-total"><dt>Totale</dt><dd id="summary-total">…</dd></div>
+        </dl>
+        <p class="status" id="submit-error" role="alert"></p>
+        <div class="order-actions">
+          <button class="btn btn-filled btn-l" type="button" id="btn-submit"><span class="icon" aria-hidden="true">send</span><span class="btn-label">Conferma l'ordine</span></button>
+          <button class="btn btn-text btn-m" type="button" data-go="2"><span class="icon" aria-hidden="true">arrow_back</span><span class="btn-label">Modifica il codice sconto</span></button>
+          <a class="btn btn-danger btn-m" href="/custom-sites/index.html"><span class="btn-label">Annulla</span></a>
+        </div>
+      </div>
 
-    // ─── Helpers piano ───
-    function getSelectedPlanData() {
-        const sel = document.getElementById('plan');
-        const opt = sel.options[sel.selectedIndex];
-        if (!opt || !opt.value) return null;
-        return {
-            name: opt.value,
-            price: parseInt(opt.dataset.price, 10)
-        };
-    }
+      <!-- Passo 4: invio -->
+      <div class="order-step" id="step4" data-label="invio" hidden>
+        <div id="loading" class="order-result">
+          <div class="loading-indicator" aria-hidden="true"></div>
+          <h2 class="title-l" tabindex="-1">Invio in corso…</h2>
+          <p class="order-desc">Stiamo inviando il tuo ordine al team Aura. Non chiudere la pagina.</p>
+        </div>
+        <div id="success" class="order-result" hidden>
+          <span class="order-success shape-cookie9" aria-hidden="true"><span class="icon icon-filled">check</span></span>
+          <h2 class="title-l" tabindex="-1">Ordine ricevuto!</h2>
+          <p class="order-desc">Il team Aura ha preso in carico la tua richiesta. Ti scriveremo presto all'indirizzo email del tuo account.</p>
+          <div class="order-actions is-center">
+            <a class="btn btn-filled btn-m" href="/"><span class="icon" aria-hidden="true">home</span><span class="btn-label">Torna alla home</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-    function updatePlanPreview() {
-        const plan = getSelectedPlanData();
-        if (!plan) return;
-        document.getElementById('preview-name').textContent  = plan.name;
-        document.getElementById('preview-price').textContent = plan.price + '€';
-        document.getElementById('plan-preview').classList.add('visible');
-        // Resetta il promo se si cambia piano
-        resetPromoState();
-    }
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/images/aura.jpg" width="40" height="40" alt="">
+            <span class="brand-name">Aura Studio Italia</span>
+          </a>
+          <p>Un collettivo di giovani sviluppatori italiani. Creiamo app gratuite e open source per semplificare la vita di tutti i giorni.</p>
+          <ul class="socials" role="list" aria-label="Aura sui social">
+            <li><a class="icon-btn icon-btn-tonal" href="https://discord.gg/JQJyEuufU9" aria-label="Discord"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://instagram.com/aurastudio.italia" aria-label="Instagram"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://tiktok.com/@aurastudio.italia" aria-label="TikTok"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://youtube.com/@aurastudio.italia" aria-label="YouTube"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://github.com/AuraStudioItalia" aria-label="GitHub"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+          </ul>
+        </div>
 
-    // Preseleziona il piano scelto nella pagina dei prezzi
-    try {
-        const piano = sessionStorage.getItem('aura-piano');
-        if (piano) {
-            const sel = document.getElementById('plan');
-            if (Array.from(sel.options).some(o => o.value === piano)) {
-                sel.value = piano;
-                updatePlanPreview();
-            }
-        }
-    } catch (e) {}
-
-    // ─── Promo code ───
-    function resetPromoState() {
-        promoState = { code: null, offPercent: 0, valid: false };
-        const input    = document.getElementById('promo-code');
-        const feedback = document.getElementById('promo-feedback');
-        input.classList.remove('valid', 'invalid');
-        feedback.classList.remove('show', 'success', 'error');
-        feedback.innerHTML = '';
-        // Continua sempre visibile (si può andare avanti senza promo)
-    }
-
-    async function checkPromoCode() {
-        const input = document.getElementById('promo-code');
-        const code  = input.value.trim().toUpperCase();
-        if (!code) return;
-
-        const plan = getSelectedPlanData();
-        const btn  = document.getElementById('btn-check-promo');
-        const feedback = document.getElementById('promo-feedback');
-
-        // Loading state
-        btn.disabled = true;
-        btn.classList.add('loading');
-        input.classList.remove('valid', 'invalid');
-        feedback.classList.remove('show', 'success', 'error');
-
-        try {
-            const snap = await db.collection('discount').doc(code).get();
-
-            btn.disabled = false;
-            btn.classList.remove('loading');
-
-            if (!snap.exists) {
-                // Codice non trovato
-                input.classList.add('invalid');
-                feedback.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Codice non valido o inesistente.';
-                feedback.className = 'promo-feedback show error';
-                promoState = { code: null, offPercent: 0, valid: false };
-                return;
-            }
-
-            const data = snap.data();
-            const offPercent = data.off; // int64 → JS number
-
-            if (!offPercent || offPercent <= 0 || offPercent > 100) {
-                input.classList.add('invalid');
-                feedback.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Codice non valido.';
-                feedback.className = 'promo-feedback show error';
-                promoState = { code: null, offPercent: 0, valid: false };
-                return;
-            }
-
-            // Valido!
-            promoState = { code, offPercent, valid: true };
-            input.classList.add('valid');
-
-            // Calcola risparmio
-            let discountMsg = '';
-            if (plan) {
-                const risparmio = Math.round(plan.price * offPercent / 100);
-                const finale    = plan.price - risparmio;
-                discountMsg = ` — risparmi <strong>${risparmio}€</strong>, paghi <strong>${finale}€</strong>`;
-            }
-            feedback.innerHTML = `<i class="fa-solid fa-circle-check"></i> Codice <strong>${code}</strong> applicato: ${offPercent}% di sconto${discountMsg}!`;
-            feedback.className = 'promo-feedback show success';
-
-        } catch (err) {
-            console.error(err);
-            btn.disabled = false;
-            btn.classList.remove('loading');
-            feedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Errore di connessione. Riprova.';
-            feedback.className = 'promo-feedback show error';
-        }
-    }
-
-    function skipPromo() {
-        promoState = { code: null, offPercent: 0, valid: false };
-        document.getElementById('promo-code').value = '';
-        resetPromoState();
-        goToStep(3);
-    }
-
-    // ─── Progress (4 step) ───
-    function updateProgress(step) {
-        const total = 4;
-        for (let i = 1; i <= total; i++) {
-            const dot  = document.getElementById('dot-' + i);
-            const line = document.getElementById('line-' + i);
-            dot.classList.remove('active', 'done');
-            if (line) line.classList.remove('filled');
-            if (i < step)  { dot.classList.add('done'); if (line) line.classList.add('filled'); }
-            if (i === step) dot.classList.add('active');
-        }
-    }
-
-    function goToStep(num) {
-        // Validazione step 1
-        if (num === 2 && !document.getElementById('plan').value) {
-            const sel = document.getElementById('plan');
-            sel.style.borderColor = 'rgba(255,107,107,0.5)';
-            setTimeout(() => sel.style.borderColor = '', 1500);
-            return;
-        }
-
-        // Popolamento riepilogo al passaggio allo step 3
-        if (num === 3) {
-            buildSummary();
-        }
-
-        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
-        document.getElementById('step' + num).classList.add('active');
-        updateProgress(num);
-    }
-
-    function buildSummary() {
-        const plan = getSelectedPlanData();
-        if (!plan) return;
-
-        document.getElementById('display-plan').textContent    = plan.name + ' (' + plan.price + '€)';
-        document.getElementById('summary-base-price').textContent = plan.price + '€';
-
-        const discountRow = document.getElementById('discount-row');
-        const totalEl     = document.getElementById('summary-total');
-
-        if (promoState.valid && promoState.offPercent > 0) {
-            const risparmio = Math.round(plan.price * promoState.offPercent / 100);
-            const finale    = plan.price - risparmio;
-
-            document.getElementById('discount-badge').textContent  = '-' + promoState.offPercent + '%';
-            document.getElementById('summary-discount').textContent = '-' + risparmio + '€';
-            discountRow.style.display = 'flex';
-
-            totalEl.textContent = finale + '€';
-            totalEl.className   = 'price-final';
-        } else {
-            discountRow.style.display = 'none';
-            totalEl.textContent = plan.price + '€';
-            totalEl.className   = 'price-full';
-        }
-    }
-
-    // ─── Submit ───
-    async function submitRequest() {
-        goToStep(4);
-
-        const plan = getSelectedPlanData();
-        const basePrice  = plan ? plan.price : 0;
-        const risparmio  = promoState.valid ? Math.round(basePrice * promoState.offPercent / 100) : 0;
-        const prezzoFinale = basePrice - risparmio;
-
-        const payload = {
-            progetto:       "Sviluppo Web Aura",
-            piano_scelto:   plan ? (plan.name + ' (' + basePrice + '€)') : '—',
-            prezzo_base:    basePrice + '€',
-            codice_promo:   promoState.valid ? promoState.code : null,
-            sconto_perc:    promoState.valid ? promoState.offPercent + '%' : null,
-            prezzo_finale:  prezzoFinale + '€',
-            cliente:        orderData.nome + ' ' + orderData.cognome,
-            email_cliente:  orderData.email,
-            uid:            orderData.uid,
-            timestamp:      new Date().toLocaleString('it-IT')
-        };
-
-        const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyIt7nUlQerW2mlMShCI032FBD5vSImUfJAiNi4m63BbwLBVdWdKyLO_u4GQXQP1AY2Ew/exec";
-
-        try {
-            await fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
-            setTimeout(() => {
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('success').style.display  = 'block';
-            }, 1800);
-        } catch (err) {
-            console.error(err);
-            alert("Connessione fallita. Riprova.");
-            goToStep(3);
-        }
-    }
-</script>
+        <nav class="footer-col" aria-labelledby="footer-col-0">
+          <h2 class="title-s" id="footer-col-0">Servizi</h2>
+          <ul role="list">
+            <li><a href="https://apps.aurastudioitalia.it">Launchboard</a></li><li><a href="https://nyra.aurastudioitalia.it/app/">Nyra AI</a></li><li><a href="/progetti.html">Tutte le app</a></li><li><a href="/custom-sites/index.html">Ordina il tuo sito web</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-1">
+          <h2 class="title-s" id="footer-col-1">Aura</h2>
+          <ul role="list">
+            <li><a href="/timeline.html">La nostra storia</a></li><li><a href="/staff.html">Lo staff</a></li><li><a href="/staffapp.html">Lavora con noi</a></li><li><a href="/dona.html">Sostienici</a></li><li><a href="https://support.aurastudioitalia.it">Supporto</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-2">
+          <h2 class="title-s" id="footer-col-2">Legale</h2>
+          <ul role="list">
+            <li><a href="https://privacy.aurastudioitalia.it">Centro Privacy</a></li><li><a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a></li><li><a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a></li><li><a href="/extras/rules.html">Regolamento AuraVerse</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Aura Studio Italia · Codice aperto con licenze GNU</p>
+        <p>v2.0</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

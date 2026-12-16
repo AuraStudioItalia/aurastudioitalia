@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aura-offline-cache-v2'; // <-- cambia numero qui
+const CACHE_NAME = 'aura-offline-cache-v3'; // <-- cambia numero qui
 const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', (event) => {

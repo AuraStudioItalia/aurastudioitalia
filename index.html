@@ -1,20 +1,25 @@
 <!DOCTYPE html>
+<!-- File generato da build.mjs: modifica i sorgenti in _src/ e poi esegui `npm run build`. -->
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F05BFF">
+<meta name="theme-color" content="#fff7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191119" media="(prefers-color-scheme: dark)">
 <title>Aura | App gratuite e open source, fatte in Italia</title>
 <meta name="description" content="Documenti, attività, calendario e assistente AI in italiano: le app Aura sono gratuite, open source e si usano con un solo account. Inizia gratis.">
 <link rel="canonical" href="https://aurastudioitalia.it/">
-<link rel="icon" type="image/jpeg" href="images/aura.jpg">
+<link rel="icon" type="image/jpeg" href="/images/aura.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="main-page/style.css?v=1ce2ace6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;icon_names=apps,arrow_back,arrow_forward,arrow_outward,auto_awesome,balance,block,bolt,calendar_month,campaign,cancel,celebration,chat,check,check_circle,close,code,construction,content_copy,devices,diversity_3,dns,eco,emergency,error,expand_more,favorite,forum,gavel,groups,handshake,help,history,home,language,layers,lightbulb,lock,login,mail,menu,money_off,palette,payments,person_add,progress_activity,request_quote,rocket_launch,schedule,school,search,sell,send,share,shield_person,star,storefront,support_agent,timer_off,verified,verified_user,visibility_off,volunteer_activism,warning,waving_hand,work,workspace_premium&amp;display=block">
+<link rel="stylesheet" href="/assets/css/aura.css?v=33fd859c">
+<link rel="stylesheet" href="/assets/css/home.css?v=f6d4553b">
+
 <meta property="og:title" content="Aura | App gratuite e open source, fatte in Italia">
 <meta property="og:description" content="Documenti, attività, calendario e assistente AI in italiano: le app Aura sono gratuite, open source e si usano con un solo account. Inizia gratis.">
 <meta property="og:image" content="https://aurastudioitalia.it/images/og-aura.jpg">
@@ -42,52 +47,75 @@
   ]
 }
 </script>
-<script src="main-page/main.js" defer></script>
+
+<script src="/assets/js/app.js?v=7e910ad7" defer></script>
+<script src="/assets/js/scene.js?v=69f16db0" defer></script>
+
 </head>
 <body>
-<a class="skip" href="#contenuto">Vai al contenuto</a>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
-<header class="topbar" id="topbar">
-  <a class="brand" href="index.html" aria-label="Aura Studio Italia, home">
-    <img src="images/aura.jpg" width="40" height="40" alt="">
-    <span>Aura</span>
-  </a>
-  <nav class="topnav" id="topnav" aria-label="Navigazione principale">
-    <a href="#app">App</a>
-    <a href="#progetti">Progetti</a>
-    <a href="custom-sites/index.html">Siti web</a>
-    <a href="#community">Community</a>
-    <a href="#domande">Domande</a>
-    <a href="https://support.aurastudioitalia.it">Supporto</a>
-  </nav>
-  <div class="topbar-actions">
-    <a class="btn btn-primary btn-sm" href="https://apps.aurastudioitalia.it">Inizia gratis</a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="topnav" aria-label="Apri il menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<main id="contenuto">
-
-  <section class="hero wrap" aria-labelledby="titolo-hero">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Collettivo italiano di giovani sviluppatori</p>
-      <h1 id="titolo-hero">App gratuite e open source, <span class="grad">fatte in Italia</span>.</h1>
-      <p class="lead">Scrivi documenti, organizza attività e calendario, chiedi aiuto a un assistente AI. Tutto con un solo account, senza abbonamenti.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://apps.aurastudioitalia.it">Crea il tuo account gratis</a>
-        <a class="btn btn-outline" href="#app">Guarda le app</a>
+  <header class="top-bar" id="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand" href="/" aria-label="Aura, vai alla home">
+        <img src="/images/aura.jpg" width="40" height="40" alt="">
+        <span class="brand-name">Aura</span>
+      </a>
+      <nav class="nav-bar" aria-label="Navigazione principale">
+        <ul role="list">
+          <li><a class="nav-bar-link is-active" href="/" aria-current="page"><span class="icon icon-filled" aria-hidden="true">home</span><span>Home</span></a></li><li><a class="nav-bar-link" href="/progetti.html"><span class="icon" aria-hidden="true">apps</span><span>App e progetti</span></a></li><li><a class="nav-bar-link" href="/custom-sites/index.html"><span class="icon" aria-hidden="true">language</span><span>Siti web</span></a></li><li><a class="nav-bar-link" href="/staff.html"><span class="icon" aria-hidden="true">groups</span><span>Chi siamo</span></a></li><li><a class="nav-bar-link" href="/timeline.html"><span class="icon" aria-hidden="true">history</span><span>La storia</span></a></li><li><a class="nav-bar-link" href="/dona.html"><span class="icon" aria-hidden="true">favorite</span><span>Dona</span></a></li><li><a class="nav-bar-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+        </ul>
+      </nav>
+      <div class="top-bar-actions">
+        <a class="btn btn-filled btn-s top-cta" href="https://apps.aurastudioitalia.it"><span class="btn-label">Inizia gratis</span></a>
+        <button type="button" class="icon-btn icon-btn-standard" id="menu-open" aria-label="Apri il menu" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><span class="icon" aria-hidden="true">menu</span></button>
       </div>
-      <ul class="chips" aria-label="Caratteristiche di Aura">
-        <li>Nessun abbonamento</li>
-        <li>Open source</li>
-        <li>Attivi dal 2022</li>
-        <li>Guidato dalla community</li>
+    </div>
+  </header>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <p class="title-l" id="drawer-title">Menu</p>
+      <button type="button" class="icon-btn icon-btn-standard" id="menu-close" aria-label="Chiudi il menu"><span class="icon" aria-hidden="true">close</span></button>
+    </div>
+    <nav aria-label="Menu completo">
+      <ul role="list" class="drawer-list">
+        <li><a class="drawer-link is-active" href="/" aria-current="page"><span class="icon icon-filled" aria-hidden="true">home</span><span>Home</span></a></li><li><a class="drawer-link" href="/progetti.html"><span class="icon" aria-hidden="true">apps</span><span>App e progetti</span></a></li><li><a class="drawer-link" href="/custom-sites/index.html"><span class="icon" aria-hidden="true">language</span><span>Siti web</span></a></li><li><a class="drawer-link" href="/staff.html"><span class="icon" aria-hidden="true">groups</span><span>Chi siamo</span></a></li><li><a class="drawer-link" href="/timeline.html"><span class="icon" aria-hidden="true">history</span><span>La storia</span></a></li><li><a class="drawer-link" href="/dona.html"><span class="icon" aria-hidden="true">favorite</span><span>Dona</span></a></li><li><a class="drawer-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
       </ul>
+      <hr class="divider">
+      <p class="drawer-label">Altro</p>
+      <ul role="list" class="drawer-list">
+        <li><a class="drawer-link" href="/staffapp.html"><span class="icon" aria-hidden="true">work</span><span>Lavora con noi</span></a></li><li><a class="drawer-link" href="https://discord.gg/JQJyEuufU9"><span class="icon" aria-hidden="true">forum</span><span>Community su Discord</span></a></li><li><a class="drawer-link" href="https://github.com/AuraStudioItalia"><span class="icon" aria-hidden="true">code</span><span>Codice su GitHub</span></a></li><li><a class="drawer-link" href="https://privacy.aurastudioitalia.it"><span class="icon" aria-hidden="true">shield_person</span><span>Centro Privacy</span></a></li>
+      </ul>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn btn-filled btn-m" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">rocket_launch</span><span class="btn-label">Inizia gratis</span></a>
+    </div>
+  </dialog>
+<main id="contenuto" tabindex="-1">
+
+  <section class="home-hero wrap" aria-labelledby="titolo-hero">
+    <div class="home-hero-copy">
+      <p class="kicker"><span class="icon icon-filled" aria-hidden="true">favorite</span>Collettivo italiano di giovani sviluppatori</p>
+      <h1 class="display" id="titolo-hero">App gratuite e open source, <span class="grad">fatte in Italia</span>.</h1>
+      <p class="lead">Scrivi documenti, organizza attività e appuntamenti, chiedi aiuto a un assistente AI. Tutto con un solo account, senza abbonamenti.</p>
+      <div class="actions">
+        <a class="btn btn-filled btn-l" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">rocket_launch</span><span class="btn-label">Crea il tuo account gratis</span></a>
+        <a class="btn btn-outlined btn-l" href="#app"><span class="btn-label">Scopri le app</span></a>
+      </div>
+      <p class="hero-micro"><span class="icon icon-filled" aria-hidden="true">verified_user</span>Gratis, senza carta di credito: ti bastano nome, email e password.</p>
+
+    <ul class="chips" aria-label="Caratteristiche di Aura">
+      <li class="chip chip-assist"><span class="icon" aria-hidden="true">money_off</span>Nessun abbonamento</li><li class="chip chip-assist"><span class="icon" aria-hidden="true">code</span>Open source</li><li class="chip chip-assist"><span class="icon" aria-hidden="true">calendar_month</span>Attivi dal 2022</li><li class="chip chip-assist"><span class="icon" aria-hidden="true">diversity_3</span>Guidato dalla community</li>
+    </ul>
     </div>
     <div class="hero-stage">
-      <div class="scene" id="scena" data-state="loading" role="group" aria-label="Animazione: una scatola di strumenti colorati esce dallo schermo di uno smartphone e fluttua davanti a lui">
+      <span class="hero-stage-shape shape-cookie12" aria-hidden="true"></span>
+      <ul class="orbit" aria-hidden="true">
+        <li class="orbit-chip orbit-1"><img src="/images/services/auradocs.svg" width="32" height="32" alt="">Docs</li><li class="orbit-chip orbit-2"><img src="/images/services/auratasks.svg" width="32" height="32" alt="">Tasks</li><li class="orbit-chip orbit-3"><img src="/images/services/auracalendar.svg" width="32" height="32" alt="">Calendar</li><li class="orbit-chip orbit-4"><img src="/images/services/nyra.webp" width="32" height="32" alt="">Nyra AI</li>
+      </ul>
+      <div class="scene" id="scena" data-state="loading" role="img" aria-label="Illustrazione: una scatola di strumenti colorati esce dallo schermo di uno smartphone">
         <span class="scene-glow" aria-hidden="true"></span>
         <span class="scene-screen" aria-hidden="true"></span>
         <span class="scene-flash" aria-hidden="true"></span>
@@ -97,14 +125,14 @@
         <div class="scene-tilt" aria-hidden="true">
           <div class="scene-rig">
             <div class="scene-drift">
-              <img class="scene-img scene-phone" src="images/phone.webp" width="1024" height="1024" alt="" decoding="async" fetchpriority="high">
+              <img class="scene-img scene-phone" src="/images/phone.webp" width="1024" height="1024" alt="" decoding="async" fetchpriority="high">
               <span class="scene-spark s1"></span>
               <span class="scene-spark s2"></span>
               <span class="scene-spark s3"></span>
               <span class="scene-spark s4"></span>
             </div>
             <div class="scene-drift scene-drift-box">
-              <img class="scene-img scene-box" src="images/box.webp" width="900" height="900" alt="" decoding="async">
+              <img class="scene-img scene-box" src="/images/box.webp" width="900" height="900" alt="" decoding="async">
             </div>
           </div>
         </div>
@@ -113,321 +141,356 @@
     </div>
   </section>
 
-  <section class="section section-apps wrap" id="app" aria-labelledby="titolo-app">
-    <div class="section-head reveal">
-      <h2 id="titolo-app">Cosa puoi farci, da subito</h2>
-      <p class="lead">Quattro app che si aprono dal browser. Ti registri una volta e lo stesso account vale per tutte.</p>
+    <div class="marquee" aria-hidden="true">
+      <ul class="marquee-track"><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Documenti</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Attività</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Calendario</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Assistente AI</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Un solo account</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Open source</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Fatto in Italia</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Zero abbonamenti</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Documenti</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Attività</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Calendario</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Assistente AI</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Un solo account</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Open source</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Fatto in Italia</li><li><span class="icon icon-filled" aria-hidden="true">auto_awesome</span>Zero abbonamenti</li></ul>
     </div>
-    <ul class="apps">
-      <li class="app reveal">
-        <img src="images/services/auradocs.webp" width="56" height="56" alt="" decoding="async">
-        <h3>Aura Docs</h3>
-        <p>Scrivi appunti e documenti e ritrovali salvati nel cloud.</p>
-        <a class="link" href="https://docs.aurastudioitalia.it">Scrivi un documento</a>
-      </li>
-      <li class="app reveal">
-        <img src="images/services/auratasks.webp" width="56" height="56" alt="" decoding="async">
-        <h3>Aura Tasks</h3>
-        <p>Metti in fila le cose da fare e ritrova la lista ovunque accedi.</p>
-        <a class="link" href="https://tasks.aurastudioitalia.it">Crea la tua lista</a>
-      </li>
-      <li class="app reveal">
-        <img src="images/services/auracalendar.webp" width="56" height="56" alt="" decoding="async">
-        <h3>Aura Calendar</h3>
-        <p>Segna eventi e scadenze, sincronizzati sul tuo account.</p>
-        <a class="link" href="https://calendar.aurastudioitalia.it">Aggiungi un evento</a>
-      </li>
-      <li class="app reveal">
-        <img src="images/services/nyra.webp" width="56" height="56" alt="" decoding="async">
-        <h3>Nyra AI</h3>
-        <p>Fai una domanda in italiano e fatti aiutare con idee e testi.</p>
-        <a class="link" href="https://nyra.aurastudioitalia.it/app/">Chiedi a Nyra</a>
-      </li>
+
+  <section class="section-tight wrap" aria-label="Aura in numeri">
+
+    <dl class="counters">
+
+        <div class="counter reveal">
+          <dt>l&#39;anno in cui abbiamo iniziato</dt>
+          <dd><span data-count="2022" data-plain>2022</span></dd>
+        </div>
+        <div class="counter reveal">
+          <dt>app con un solo account</dt>
+          <dd><span data-count="8">8</span></dd>
+        </div>
+        <div class="counter reveal">
+          <dt>codice pubblico su GitHub</dt>
+          <dd><span data-count="100">100</span>%</dd>
+        </div>
+        <div class="counter reveal">
+          <dt>di abbonamento, per sempre</dt>
+          <dd><span data-count="0">0</span> €</dd>
+        </div>
+    </dl>
+  </section>
+
+  <section class="section wrap" id="app" aria-labelledby="titolo-app">
+
+    <div class="section-head reveal">
+      <p class="kicker">Le app</p>
+      <h2 id="titolo-app" class="headline">Cosa puoi fare con Aura, da subito</h2>
+      <p class="lead">Le app che userai più spesso, direttamente dal browser e su qualsiasi dispositivo. Ti registri una volta e lo stesso account vale per tutte le 8 app Aura: i tuoi dati restano sincronizzati.</p>
+    </div>
+    <ul class="grid grid-4" role="list">
+
+    <li class="card card-filled project reveal">
+      <div class="project-top">
+        <img class="project-icon" src="/images/services/auradocs.svg" width="56" height="56" alt="" loading="lazy" decoding="async">
+        <span class="chip chip-tag">Documenti</span>
+      </div>
+      <h3 class="title-l">Aura Docs</h3>
+      <p>Scrivi appunti e documenti e ritrovali salvati nel cloud, da qualsiasi dispositivo.</p>
+      <a class="btn btn-tonal btn-s project-cta" href="https://docs.aurastudioitalia.it"><span class="btn-label">Scrivi un documento</span><span class="icon" aria-hidden="true">arrow_forward</span></a>
+    </li>
+    <li class="card card-filled project reveal">
+      <div class="project-top">
+        <img class="project-icon" src="/images/services/auratasks.svg" width="56" height="56" alt="" loading="lazy" decoding="async">
+        <span class="chip chip-tag">Attività</span>
+      </div>
+      <h3 class="title-l">Aura Tasks</h3>
+      <p>Metti in fila le cose da fare e ritrova la lista sincronizzata ovunque accedi.</p>
+      <a class="btn btn-tonal btn-s project-cta" href="https://tasks.aurastudioitalia.it"><span class="btn-label">Crea la tua lista</span><span class="icon" aria-hidden="true">arrow_forward</span></a>
+    </li>
+    <li class="card card-filled project reveal">
+      <div class="project-top">
+        <img class="project-icon" src="/images/services/auracalendar.svg" width="56" height="56" alt="" loading="lazy" decoding="async">
+        <span class="chip chip-tag">Calendario</span>
+      </div>
+      <h3 class="title-l">Aura Calendar</h3>
+      <p>Segna eventi e scadenze, sempre sincronizzati con il tuo account.</p>
+      <a class="btn btn-tonal btn-s project-cta" href="https://calendar.aurastudioitalia.it"><span class="btn-label">Aggiungi un evento</span><span class="icon" aria-hidden="true">arrow_forward</span></a>
+    </li>
+    <li class="card card-filled project reveal">
+      <div class="project-top">
+        <img class="project-icon" src="/images/services/nyra.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+        <span class="chip chip-tag">Intelligenza artificiale</span>
+      </div>
+      <h3 class="title-l">Nyra AI</h3>
+      <p>Fai una domanda in italiano e fatti aiutare con idee, testi e dubbi di ogni giorno.</p>
+      <a class="btn btn-tonal btn-s project-cta" href="https://nyra.aurastudioitalia.it/app/"><span class="btn-label">Chiedi a Nyra</span><span class="icon" aria-hidden="true">arrow_forward</span></a>
+    </li>
     </ul>
+    <p class="section-note reveal"><span class="icon" aria-hidden="true">apps</span><span>Vuoi vedere tutto? <a href="/progetti.html">Scopri tutte le app e i progetti Aura</a>.</span></p>
   </section>
 
   <section class="section wrap" id="visione" aria-labelledby="titolo-visione">
-    <div class="section-head reveal">
-      <p class="kicker">La visione</p>
-      <h2 id="titolo-visione">Cos'è Aura</h2>
-      <p class="lead">Siamo un collettivo di giovani sviluppatori italiani. Creiamo strumenti digitali che semplificano la quotidianità e li pubblichiamo con codice aperto, perché la fiducia nasce dalla trasparenza.</p>
-    </div>
-    <div class="principles">
-      <article class="principle reveal" data-tilt>
-        <span class="shape shape-a" aria-hidden="true">01</span>
-        <h3>Gratuito, per sempre</h3>
-        <p>I prodotti Aura si usano senza costi e senza abbonamenti.</p>
+    <div class="bento">
+      <div class="bento-intro card card-inverse reveal">
+        <p class="kicker">La visione</p>
+        <h2 class="headline" id="titolo-visione">Cos'è Aura</h2>
+        <p>Siamo un collettivo di giovani sviluppatori italiani. Creiamo strumenti digitali che semplificano la vita di tutti i giorni e li pubblichiamo con il codice aperto, perché crediamo che la fiducia nasca dalla trasparenza.</p>
+        <p>Lavoriamo nel tempo libero, senza investitori: la direzione la danno le persone che usano Aura e chi sceglie di contribuire.</p>
+      </div>
+      <article class="card card-primary principle reveal">
+        <span class="principle-shape shape-cookie9" aria-hidden="true"><span class="icon icon-filled" aria-hidden="true">money_off</span></span>
+        <h3 class="title-l">Gratuito, per sempre</h3>
+        <p>Le app Aura si usano senza costi e senza abbonamenti.</p>
       </article>
-      <article class="principle reveal" data-tilt>
-        <span class="shape shape-b" aria-hidden="true">02</span>
-        <h3>Codice aperto</h3>
+      <article class="card card-tertiary principle reveal">
+        <span class="principle-shape shape-clover4" aria-hidden="true"><span class="icon icon-filled" aria-hidden="true">code</span></span>
+        <h3 class="title-l">Codice aperto</h3>
         <p>Il codice è pubblicato con licenze GNU libere: puoi leggerlo, migliorarlo e contribuire.</p>
       </article>
-      <article class="principle reveal" data-tilt>
-        <span class="shape shape-c" aria-hidden="true">03</span>
-        <h3>Costruito insieme</h3>
-        <p>Aggiornamenti, idee e feedback passano dalla community Aura su Discord.</p>
+      <article class="card card-high principle reveal">
+        <span class="principle-shape shape-sunny" aria-hidden="true"><span class="icon icon-filled" aria-hidden="true">diversity_3</span></span>
+        <h3 class="title-l">Costruito insieme</h3>
+        <p>Novità, idee e segnalazioni passano dalla community Aura su Discord.</p>
       </article>
     </div>
   </section>
 
-  <section class="section wrap" id="ecosistema" aria-labelledby="titolo-ecosistema">
-    <div class="split">
-      <div class="section-head reveal">
-        <p class="kicker">L'ecosistema</p>
-        <h2 id="titolo-ecosistema">Un ecosistema, non una raccolta di app</h2>
-        <p class="lead">I progetti Aura sono pensati come parti di un'unica esperienza: un punto di accesso, strumenti che crescono nel tempo e persone che li orientano.</p>
+  <section class="section wrap" id="per-te" aria-labelledby="titolo-per-te">
+
+    <div class="section-head reveal">
+      <p class="kicker">Per chi è</p>
+      <h2 id="titolo-per-te" class="headline">Pensata per la tua giornata</h2>
+      <p class="lead">Scegli cosa fai più spesso e scopri come le app Aura lavorano insieme.</p>
+    </div>
+    <div class="usecases reveal" data-tabs>
+      <div class="segmented" role="tablist" aria-label="Scegli un profilo">
+        <button class="segment tab" type="button" role="tab" id="uc-tab-studio" aria-controls="uc-studio" aria-selected="true"><span class="icon" aria-hidden="true">school</span><span>Studio</span></button><button class="segment tab" type="button" role="tab" id="uc-tab-lavoro" aria-controls="uc-lavoro" aria-selected="false" tabindex="-1"><span class="icon" aria-hidden="true">work</span><span>Lavoro</span></button><button class="segment tab" type="button" role="tab" id="uc-tab-casa" aria-controls="uc-casa" aria-selected="false" tabindex="-1"><span class="icon" aria-hidden="true">home</span><span>Tutti i giorni</span></button>
       </div>
-      <ol class="layers">
-        <li class="layer reveal">
-          <span class="layer-index" aria-hidden="true">01</span>
-          <div>
-            <h3>Accesso</h3>
-            <p><strong>Aura Launchboard.</strong> La dashboard da cui gestisci il tuo account e raggiungi gli strumenti Aura.</p>
-          </div>
-        </li>
-        <li class="layer reveal">
-          <span class="layer-index" aria-hidden="true">02</span>
-          <div>
-            <h3>Strumenti</h3>
-            <p><strong>Nyra AI e gli altri progetti.</strong> Intelligenza artificiale per assistenza e supporto, più gli strumenti che trovi nel Launchboard.</p>
-          </div>
-        </li>
-        <li class="layer reveal">
-          <span class="layer-index" aria-hidden="true">03</span>
-          <div>
-            <h3>Persone e codice</h3>
-            <p><strong>Community e open source.</strong> Discord, GitHub e il team che lavora ogni giorno per far crescere Aura.</p>
-          </div>
-        </li>
-      </ol>
+
+      <div class="usecase card card-high" role="tabpanel" id="uc-studio" aria-labelledby="uc-tab-studio">
+        <div class="usecase-copy">
+          <h3 class="headline">Per chi studia</h3>
+          <p class="lead">Appunti, compiti e date delle verifiche nello stesso posto. E quando un argomento non è chiaro, chiedi a Nyra di spiegartelo con parole semplici.</p>
+          <a class="btn btn-filled btn-m" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">rocket_launch</span><span class="btn-label">Inizia gratis</span></a>
+        </div>
+        <ul class="usecase-list" role="list">
+          <li><img src="/images/services/auradocs.svg" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Aura Docs</strong>Gli appunti delle lezioni, sempre con te.</span></li><li><img src="/images/services/auratasks.svg" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Aura Tasks</strong>Compiti e consegne in ordine di priorità.</span></li><li><img src="/images/services/auracalendar.svg" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Aura Calendar</strong>Verifiche ed esami, senza sorprese.</span></li><li><img src="/images/services/nyra.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Nyra AI</strong>Spiegazioni e ripasso, in italiano.</span></li>
+        </ul>
+      </div>
+      <div class="usecase card card-high" role="tabpanel" id="uc-lavoro" aria-labelledby="uc-tab-lavoro" hidden>
+        <div class="usecase-copy">
+          <h3 class="headline">Per chi lavora</h3>
+          <p class="lead">Bozze, cose da fare e riunioni organizzate senza pagare un abbonamento per ogni strumento. Nyra ti aiuta a scrivere più in fretta.</p>
+          <a class="btn btn-filled btn-m" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">rocket_launch</span><span class="btn-label">Inizia gratis</span></a>
+        </div>
+        <ul class="usecase-list" role="list">
+          <li><img src="/images/services/auradocs.svg" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Aura Docs</strong>Bozze, verbali e idee salvati nel cloud.</span></li><li><img src="/images/services/auratasks.svg" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Aura Tasks</strong>Le priorità della settimana a colpo d'occhio.</span></li><li><img src="/images/services/auracalendar.svg" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Aura Calendar</strong>Riunioni e scadenze sincronizzate.</span></li><li><img src="/images/services/nyra.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Nyra AI</strong>Un aiuto per email, testi e idee.</span></li>
+        </ul>
+      </div>
+      <div class="usecase card card-high" role="tabpanel" id="uc-casa" aria-labelledby="uc-tab-casa" hidden>
+        <div class="usecase-copy">
+          <h3 class="headline">Per la vita di tutti i giorni</h3>
+          <p class="lead">La lista della spesa, i compleanni da non dimenticare, le idee per il prossimo viaggio. Le piccole cose, organizzate senza fatica.</p>
+          <a class="btn btn-filled btn-m" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">rocket_launch</span><span class="btn-label">Inizia gratis</span></a>
+        </div>
+        <ul class="usecase-list" role="list">
+          <li><img src="/images/services/auratasks.svg" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Aura Tasks</strong>La spesa e le commissioni da sbrigare.</span></li><li><img src="/images/services/auracalendar.svg" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Aura Calendar</strong>Compleanni, visite e appuntamenti.</span></li><li><img src="/images/services/auradocs.svg" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Aura Docs</strong>Ricette, viaggi e note personali.</span></li><li><img src="/images/services/nyra.webp" width="48" height="48" alt="" loading="lazy" decoding="async"><span><strong>Nyra AI</strong>Idee e risposte quando ti servono.</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="section wrap" id="progetti" aria-labelledby="titolo-progetti">
-    <div class="section-head center reveal">
-      <p class="kicker">I progetti</p>
-      <h2 id="titolo-progetti">Da dove iniziare</h2>
-      <p class="lead">Ogni progetto ha uno scopo preciso e si inserisce nello stesso ecosistema.</p>
+  <section class="section wrap" id="perche" aria-labelledby="titolo-perche">
+
+    <div class="section-head is-center reveal">
+      <p class="kicker">Perché Aura</p>
+      <h2 id="titolo-perche" class="headline">Tutto quello che ti serve, niente di quello che non ti serve</h2>
+      <p class="lead">Molti strumenti online chiedono un abbonamento, un account diverso per ogni servizio e codice che nessuno può controllare. Noi abbiamo scelto un'altra strada.</p>
     </div>
-    <div class="projects">
-      <article class="card card-hero reveal" data-tilt>
-        <img class="card-icon" src="images/aura.jpg" width="64" height="64" alt="" loading="lazy" decoding="async">
-        <p class="tag">Hub</p>
-        <h3>Aura Launchboard</h3>
-        <p>Tutti i servizi Aura in un unico posto. La tua dashboard per gestire account e strumenti.</p>
-        <a class="btn btn-primary" href="https://apps.aurastudioitalia.it">Apri il Launchboard</a>
-      </article>
-      <article class="card card-soft reveal" data-tilt>
-        <img class="card-icon" src="images/apps/nyra.png" width="64" height="64" alt="" loading="lazy" decoding="async">
-        <p class="tag">Intelligenza artificiale</p>
-        <h3>Nyra AI</h3>
-        <p>La nostra intelligenza artificiale basata su modelli avanzati per assistenza e supporto smart.</p>
-        <a class="btn btn-tonal" href="https://nyra.aurastudioitalia.it/app/">Prova Nyra</a>
-      </article>
-      <article class="card card-soft reveal" data-tilt>
-        <img class="card-icon" src="images/apps/others.png" width="64" height="64" alt="" loading="lazy" decoding="async">
-        <p class="tag">Servizi</p>
-        <h3>Il tuo sito web, da 20 €</h3>
-        <p>Per la tua attività, il tuo portfolio o un evento. Prezzo chiaro prima di iniziare e 14 giorni di assistenza inclusi.</p>
-        <a class="btn btn-tonal" href="custom-sites/index.html">Vedi piani e prezzi</a>
-      </article>
-      <article class="card card-os reveal" data-tilt>
-        <svg class="card-icon card-icon-mark" viewBox="0 0 16 16" width="64" height="64" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        <p class="tag">Codice</p>
-        <h3>Aura Open Source</h3>
-        <p>Tutto il codice dell'ecosistema è pubblico su GitHub con licenze GNU AGPLv3 e GPLv3: studialo, miglioralo o fanne il fork.</p>
-        <a class="btn btn-os" href="https://github.com/AuraStudioItalia" target="_blank" rel="noopener noreferrer">
-          <svg class="btn-icon" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Vedi il repository</a>
-      </article>
+    <div class="compare card card-filled reveal">
+      <table>
+        <caption class="visually-hidden">Confronto tra Aura e molte app in abbonamento</caption>
+        <thead><tr><th scope="col"><span class="visually-hidden">Caratteristica</span></th><th scope="col" class="compare-aura">Aura</th><th scope="col">Molte app in abbonamento</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Prezzo</th><td class="compare-aura"><span class="icon icon-filled" aria-hidden="true">check_circle</span>Gratis, senza abbonamento</td><td><span class="icon" aria-hidden="true">cancel</span>Spesso un abbonamento mensile</td></tr><tr><th scope="row">Account</th><td class="compare-aura"><span class="icon icon-filled" aria-hidden="true">check_circle</span>Uno solo per tutte le app</td><td><span class="icon" aria-hidden="true">cancel</span>Un account per ogni servizio</td></tr><tr><th scope="row">Codice</th><td class="compare-aura"><span class="icon icon-filled" aria-hidden="true">check_circle</span>Pubblico e verificabile su GitHub</td><td><span class="icon" aria-hidden="true">cancel</span>Chiuso, non puoi controllarlo</td></tr><tr><th scope="row">Chi decide</th><td class="compare-aura"><span class="icon icon-filled" aria-hidden="true">check_circle</span>La community, senza investitori</td><td><span class="icon" aria-hidden="true">cancel</span>Spesso investitori e azionisti</td></tr><tr><th scope="row">Dove nasce</th><td class="compare-aura"><span class="icon icon-filled" aria-hidden="true">check_circle</span>In Italia, da volontari italiani</td><td><span class="icon" aria-hidden="true">cancel</span>Spesso all'estero, poi tradotta</td></tr>
+        </tbody>
+      </table>
     </div>
-    <p class="note reveal">Gli altri strumenti dell'ecosistema sono raccolti nel <a href="https://apps.aurastudioitalia.it">Launchboard</a>.</p>
   </section>
 
   <section class="section wrap" id="inizia" aria-labelledby="titolo-inizia">
-    <div class="section-head center reveal">
+
+    <div class="section-head is-center reveal">
       <p class="kicker">Come iniziare</p>
-      <h2 id="titolo-inizia">Tre passi per entrare in Aura</h2>
+      <h2 id="titolo-inizia" class="headline">Tre passi per entrare in Aura</h2>
+
     </div>
-    <ol class="steps">
-      <!-- le card sono in riga su desktop, in colonna su mobile -->
-      <li class="step reveal">
-        <h3>Crea il tuo account</h3>
-        <p>Crea un account gratuito, conferma l'email e trovi tutte le app in un unico posto.</p>
-        <a class="link" href="https://apps.aurastudioitalia.it">Vai al Launchboard</a>
+    <ol class="steps" role="list">
+      <li class="step card card-outlined reveal">
+        <span class="step-num shape-cookie6" aria-hidden="true">1</span>
+        <h3 class="title-l">Crea il tuo account</h3>
+        <p>Registrati gratis con nome, email e password, conferma l'email e trovi tutte le app in un unico posto.</p>
+        <a class="btn btn-text btn-m" href="https://apps.aurastudioitalia.it"><span class="btn-label">Vai al Launchboard</span><span class="icon" aria-hidden="true">arrow_forward</span></a>
       </li>
-      <li class="step reveal">
-        <h3>Prova Nyra AI</h3>
-        <p>Fai una domanda e scopri come l'assistente può aiutarti ogni giorno.</p>
-        <a class="link" href="https://nyra.aurastudioitalia.it/app/">Apri Nyra</a>
+      <li class="step card card-outlined reveal">
+        <span class="step-num shape-cookie6" aria-hidden="true">2</span>
+        <h3 class="title-l">Prova Nyra AI</h3>
+        <p>Fai una domanda in italiano e scopri come l'assistente può aiutarti con testi, idee e dubbi.</p>
+        <a class="btn btn-text btn-m" href="https://nyra.aurastudioitalia.it/app/"><span class="btn-label">Apri Nyra</span><span class="icon" aria-hidden="true">arrow_forward</span></a>
       </li>
-      <li class="step reveal">
-        <h3>Unisciti alla community</h3>
-        <p>Entra su Discord per seguire le novità, proporre idee e conoscere il team.</p>
-        <a class="link" href="https://discord.gg/JQJyEuufU9">Entra su Discord</a>
+      <li class="step card card-outlined reveal">
+        <span class="step-num shape-cookie6" aria-hidden="true">3</span>
+        <h3 class="title-l">Unisciti alla community</h3>
+        <p>Entra su Discord per seguire le novità, proporre idee e conoscere chi costruisce Aura.</p>
+        <a class="btn btn-text btn-m" href="https://discord.gg/JQJyEuufU9"><span class="btn-label">Entra su Discord</span><span class="icon" aria-hidden="true">arrow_forward</span></a>
       </li>
     </ol>
   </section>
 
   <section class="section wrap" id="community" aria-labelledby="titolo-community">
-    <div class="panel reveal">
+    <div class="panel card card-high reveal">
       <div class="panel-copy">
         <p class="kicker">Community e open source</p>
-        <h2 id="titolo-community">Aura è fatta di persone</h2>
-        <p class="lead">Aura è costruita nel tempo libero da ragazzi italiani, senza investitori: la direzione la danno la community e chi sceglie di contribuire.</p>
-        <p>Il codice dell'intero ecosistema è rilasciato con licenze GNU AGPLv3 e GPLv3. Se modifichi e distribuisci il nostro software, condividi i tuoi miglioramenti con la stessa libertà: così Aura resta libera per sempre.</p>
+        <h2 class="headline" id="titolo-community">Aura è fatta di persone</h2>
+        <p class="lead">Aura è costruita da ragazzi italiani, nel tempo libero e senza investitori.</p>
+        <p>Il codice dell'intero ecosistema è rilasciato con licenze GNU AGPLv3 e GPLv3. Se modifichi e distribuisci il nostro software, condividi i tuoi miglioramenti con la stessa libertà: così Aura resta libera per tutti.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://discord.gg/JQJyEuufU9">Community su Discord</a>
-          <a class="btn btn-outline" href="https://whatsapp.com/channel/0029VanxEbwL2AU4MyDa1x1n">Canale WhatsApp</a>
-          <a class="btn btn-outline" href="staffapp.html">Lavora con noi</a>
+          <a class="btn btn-filled btn-m" href="https://discord.gg/JQJyEuufU9"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="btn-label">Community su Discord</span></a>
+          <a class="btn btn-tonal btn-m" href="https://whatsapp.com/channel/0029VanxEbwL2AU4MyDa1x1n"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="btn-label">Canale WhatsApp</span></a>
+          <a class="btn btn-outlined btn-m" href="/staffapp.html"><span class="icon" aria-hidden="true">work</span><span class="btn-label">Lavora con noi</span></a>
         </div>
       </div>
       <div class="panel-side">
         <dl class="stats">
-          <div><dt>Codice pubblico</dt><dd>100%</dd></div>
-          <div><dt>Licenza</dt><dd>GNU</dd></div>
-          <div><dt>Contributi</dt><dd>Benvenuti</dd></div>
+          <div class="stat"><dt>Codice pubblico</dt><dd>100%</dd></div>
+          <div class="stat"><dt>Licenze</dt><dd>GNU</dd></div>
+          <div class="stat"><dt>Contributi</dt><dd>Aperti</dd></div>
         </dl>
-        <pre class="terminal" aria-label="Comandi per contribuire"><code><span class="t-cmd">git clone</span> github.com/AuraStudioItalia/aura-open-source-project.git
-<span class="t-cmd">cd</span> aura-open-source-project
-<span class="t-cmd">npm install</span>
-<span class="t-cmd">npm run dev</span>
-<span class="t-comment"># a scopo illustrativo</span></code></pre>
-        <a class="link" href="https://github.com/AuraStudioItalia" target="_blank" rel="noopener noreferrer">Contribuisci su GitHub</a>
+        <a class="repo-card card-link" href="https://github.com/AuraStudioItalia">
+          <svg class="brand-icon" viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span><strong>AuraStudioItalia su GitHub</strong><span>Leggi il codice, apri una segnalazione o proponi una modifica</span></span>
+          <span class="icon" aria-hidden="true">arrow_outward</span>
+        </a>
       </div>
     </div>
   </section>
 
   <section class="section wrap" id="fiducia" aria-labelledby="titolo-fiducia">
-    <div class="section-head center reveal">
+
+    <div class="section-head is-center reveal">
       <p class="kicker">Fiducia</p>
-      <h2 id="titolo-fiducia">Trasparenza e continuità</h2>
-      <p class="lead">Un progetto piccolo e autentico, che mostra come lavora.</p>
+      <h2 id="titolo-fiducia" class="headline">Trasparenza e continuità</h2>
+      <p class="lead">Un progetto piccolo e autentico, che mostra come lavora e chi c'è dietro.</p>
     </div>
-    <ul class="trust">
-      <li class="trust-item reveal">
-        <h3>Codice verificabile</h3>
-        <p>Tutto il codice è pubblico su GitHub: puoi controllare ciò che usi.</p>
+    <ul class="grid grid-4" role="list">
+      <li class="card card-filled trust reveal">
+        <span class="icon icon-filled" aria-hidden="true">verified</span>
+        <h3 class="title-m">Codice verificabile</h3>
+        <p>Tutto il codice è pubblico su GitHub: puoi controllare cosa fanno le app che usi.</p>
       </li>
-      <li class="trust-item reveal">
-        <h3>Nessun investitore</h3>
+      <li class="card card-filled trust reveal">
+        <span class="icon icon-filled" aria-hidden="true">volunteer_activism</span>
+        <h3 class="title-m">Nessun investitore</h3>
         <p>Aura vive grazie al lavoro del team e al sostegno volontario della community.</p>
       </li>
-      <li class="trust-item reveal">
-        <h3>Persone reali</h3>
-        <p>Scopri <a href="staff.html">lo staff</a> e ripercorri <a href="timeline.html">la nostra storia</a>. Siamo un gruppo di volontari provenienti da diverse parti di Italia.</p>
+      <li class="card card-filled trust reveal">
+        <span class="icon icon-filled" aria-hidden="true">groups</span>
+        <h3 class="title-m">Persone reali</h3>
+        <p>Conosci <a href="/staff.html">lo staff</a> e ripercorri <a href="/timeline.html">la nostra storia</a>: siamo volontari da diverse parti d'Italia.</p>
       </li>
-      <li class="trust-item reveal">
-        <h3>Dati e regole chiare</h3>
-        <p>Consulta il <a href="https://privacy.aurastudioitalia.it">Centro Privacy</a>, i <a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a> e la <a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a>.</p>
+      <li class="card card-filled trust reveal">
+        <span class="icon icon-filled" aria-hidden="true">shield_person</span>
+        <h3 class="title-m">Dati e regole chiare</h3>
+        <p>Leggi il <a href="https://privacy.aurastudioitalia.it">Centro Privacy</a>, i <a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a> e la <a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a>.</p>
       </li>
     </ul>
     <div class="partners reveal">
-      <p class="kicker">Partner di fiducia</p>
-      <ul class="partner-list">
-        <li><a href="https://uploopstudio.it" target="_blank" rel="noopener noreferrer"><img src="images/ext-assets/uploop.png" alt="UPLOOP Studio" height="40" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://mattedev.com" target="_blank" rel="noopener noreferrer"><img src="images/ext-assets/mdev.png" alt="MatteDev Studio" height="40" loading="lazy" decoding="async"></a></li>
-        <li><a href="https://procz.it" target="_blank" rel="noopener noreferrer"><img src="images/ext-assets/proczit.png" alt="procz.it" height="40" loading="lazy" decoding="async"></a></li>
+      <h3 class="title-s">Partner di fiducia</h3>
+      <ul role="list" class="partner-list">
+        <li><a class="partner card-link" href="https://uploopstudio.it"><img src="/images/ext-assets/uploop.png" alt="UPLOOP Studio" height="40" loading="lazy" decoding="async"></a></li><li><a class="partner card-link" href="https://mattedev.com"><img src="/images/ext-assets/mdev.png" alt="MatteDev Studio" height="40" loading="lazy" decoding="async"></a></li><li><a class="partner card-link" href="https://procz.it"><img src="/images/ext-assets/proczit.png" alt="procz.it" height="40" loading="lazy" decoding="async"></a></li>
       </ul>
     </div>
   </section>
 
   <section class="section wrap" id="domande" aria-labelledby="titolo-domande">
     <div class="split split-top">
-      <div class="section-head reveal">
-        <h2 id="titolo-domande">Prima di iniziare</h2>
-        <p class="lead">Le domande più comuni, con risposte dirette. Ne hai un'altra? <a class="link-inline" href="https://support.aurastudioitalia.it">Scrivi al supporto</a>.</p>
-      </div>
-      <div class="faq">
-      <details class="faq-item">
-        <summary>È davvero gratis?</summary>
-        <p>Sì. Le app Aura si usano senza pagare e senza abbonamenti. I siti web su misura sono un servizio separato, a pagamento.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Come si sostiene il progetto?</summary>
-        <p>Con il lavoro volontario del team, le <a href="dona.html">donazioni</a> e i <a href="custom-sites/index.html">siti web su misura</a>. Non ci sono investitori.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Serve un account?</summary>
-        <p>Sì, uno solo: bastano nome, email e password. Dopo aver confermato l'email lo usi per Docs, Tasks, Calendar, Nyra e Launchboard.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Devo installare qualcosa?</summary>
-        <p>No, le app si aprono dal browser. Se usi Android puoi anche scaricare <a href="https://store.aurastudioitalia.it">Aura Store</a>.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Dove trovo le regole sui miei dati?</summary>
-        <p>Nella <a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a> e nel <a href="https://privacy.aurastudioitalia.it">Centro Privacy</a>, dove trovi anche come eliminare il tuo account.</p>
-      </details>
-      </div>
+
+    <div class="section-head reveal">
+      <p class="kicker">Domande frequenti</p>
+      <h2 id="titolo-domande" class="headline">Prima di iniziare</h2>
+      <p class="lead">Le domande più comuni, con risposte dirette. Non trovi la tua? <a href="https://support.aurastudioitalia.it">Scrivi al supporto</a>: ti rispondiamo noi.</p>
+    </div>
+
+    <div class="faq">
+
+        <details class="faq-item">
+          <summary><span>È davvero gratis?</span><span class="icon faq-chevron" aria-hidden="true">expand_more</span></summary>
+          <div class="faq-body"><p>Sì. Le app Aura si usano senza pagare e senza abbonamenti. I <a href="/custom-sites/index.html">siti web su misura</a> sono un servizio separato, a pagamento, con prezzo chiaro prima di iniziare.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Come si sostiene il progetto?</span><span class="icon faq-chevron" aria-hidden="true">expand_more</span></summary>
+          <div class="faq-body"><p>Con il lavoro volontario del team, le <a href="/dona.html">donazioni</a> della community e i siti web su misura. Non abbiamo investitori: rispondiamo solo a chi usa Aura.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Serve un account?</span><span class="icon faq-chevron" aria-hidden="true">expand_more</span></summary>
+          <div class="faq-body"><p>Sì, uno solo: bastano nome, email e password. Dopo aver confermato l'email lo usi per Docs, Tasks, Calendar, Nyra e Launchboard.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Devo installare qualcosa?</span><span class="icon faq-chevron" aria-hidden="true">expand_more</span></summary>
+          <div class="faq-body"><p>No, le app si aprono dal browser, su computer, tablet e telefono. Se usi Android puoi anche scaricare <a href="https://store.aurastudioitalia.it">Aura Store</a>.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Dove trovo le regole sui miei dati?</span><span class="icon faq-chevron" aria-hidden="true">expand_more</span></summary>
+          <div class="faq-body"><p>Nella <a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a> e nel <a href="https://privacy.aurastudioitalia.it">Centro Privacy</a>, dove trovi anche come eliminare il tuo account.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Posso contribuire al codice?</span><span class="icon faq-chevron" aria-hidden="true">expand_more</span></summary>
+          <div class="faq-body"><p>Certo. Tutto il codice è pubblico su <a href="https://github.com/AuraStudioItalia">GitHub</a> con licenze GNU AGPLv3 e GPLv3: puoi segnalare problemi, proporre modifiche o fare un fork.</p></div>
+        </details>
+    </div>
     </div>
   </section>
 
   <section class="section wrap" aria-labelledby="titolo-finale">
     <div class="finale reveal">
-      <h2 id="titolo-finale">Provala oggi, <span class="grad">è gratis</span></h2>
+      <span class="finale-shape shape-burst" aria-hidden="true"></span>
+      <h2 class="headline" id="titolo-finale">Provala oggi, è gratis</h2>
       <p class="lead">Crea un account e apri la tua prima app. Se ti piace, il modo migliore per aiutarci è parlarne a un amico.</p>
-      <div class="actions center">
-        <a class="btn btn-primary btn-lg" href="https://apps.aurastudioitalia.it">Crea il tuo account gratis</a>
-        <a class="btn btn-outline btn-lg" href="https://wa.me/?text=Ti%20consiglio%20Aura%3A%20documenti%2C%20attivit%C3%A0%2C%20calendario%20e%20AI%2C%20gratis%20e%20open%20source%2C%20fatti%20in%20Italia.%20https%3A%2F%2Faurastudioitalia.it%2F%3Futm_source%3Dwhatsapp%26utm_medium%3Dreferral%26utm_campaign%3Dinvita" target="_blank" rel="noopener noreferrer">Consiglia Aura su WhatsApp</a>
+      <div class="actions is-center">
+        <a class="btn btn-inverse btn-l" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">rocket_launch</span><span class="btn-label">Crea il tuo account gratis</span></a>
+        <a class="btn btn-outlined btn-l btn-on-primary" href="https://wa.me/?text=Ti%20consiglio%20Aura%3A%20documenti%2C%20attivit%C3%A0%2C%20calendario%20e%20AI%2C%20gratis%20e%20open%20source%2C%20fatti%20in%20Italia.%20https%3A%2F%2Faurastudioitalia.it%2F%3Futm_source%3Dwhatsapp%26utm_medium%3Dreferral%26utm_campaign%3Dinvita"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="btn-label">Consiglia Aura su WhatsApp</span></a>
       </div>
-      <p class="fine">Vuoi sostenerci? Le <a class="link-inline" href="dona.html">donazioni</a> pagano server e sviluppo. Per le novità c'è il <a class="link-inline" href="https://whatsapp.com/channel/0029VanxEbwL2AU4MyDa1x1n">canale WhatsApp</a>.</p>
+      <p class="finale-note">Vuoi sostenerci? Le <a href="/dona.html">donazioni</a> pagano server e sviluppo.</p>
     </div>
   </section>
-
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="index.html">
-          <img src="images/aura.jpg" width="40" height="40" alt="">
-          <span>Aura Studio Italia</span>
-        </a>
-        <p>Senti l'energia di Aura. Creiamo soluzioni digitali per connettere persone e semplificare la quotidianità.</p>
-        <ul class="socials" aria-label="Social">
-          <li><a href="https://discord.gg/JQJyEuufU9">Discord</a></li>
-          <li><a href="https://tiktok.com/@aurastudio.italia">TikTok</a></li>
-          <li><a href="https://instagram.com/aurastudio.italia">Instagram</a></li>
-          <li><a href="https://youtube.com/@aurastudio.italia">YouTube</a></li>
-          <li><a href="https://github.com/AuraStudioItalia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        </ul>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/images/aura.jpg" width="40" height="40" alt="">
+            <span class="brand-name">Aura Studio Italia</span>
+          </a>
+          <p>Un collettivo di giovani sviluppatori italiani. Creiamo app gratuite e open source per semplificare la vita di tutti i giorni.</p>
+          <ul class="socials" role="list" aria-label="Aura sui social">
+            <li><a class="icon-btn icon-btn-tonal" href="https://discord.gg/JQJyEuufU9" aria-label="Discord"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://instagram.com/aurastudio.italia" aria-label="Instagram"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://tiktok.com/@aurastudio.italia" aria-label="TikTok"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://youtube.com/@aurastudio.italia" aria-label="YouTube"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://github.com/AuraStudioItalia" aria-label="GitHub"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+          </ul>
+        </div>
+
+        <nav class="footer-col" aria-labelledby="footer-col-0">
+          <h2 class="title-s" id="footer-col-0">Servizi</h2>
+          <ul role="list">
+            <li><a href="https://apps.aurastudioitalia.it">Launchboard</a></li><li><a href="https://nyra.aurastudioitalia.it/app/">Nyra AI</a></li><li><a href="/progetti.html">Tutte le app</a></li><li><a href="/custom-sites/index.html">Ordina il tuo sito web</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-1">
+          <h2 class="title-s" id="footer-col-1">Aura</h2>
+          <ul role="list">
+            <li><a href="/timeline.html">La nostra storia</a></li><li><a href="/staff.html">Lo staff</a></li><li><a href="/staffapp.html">Lavora con noi</a></li><li><a href="/dona.html">Sostienici</a></li><li><a href="https://support.aurastudioitalia.it">Supporto</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-2">
+          <h2 class="title-s" id="footer-col-2">Legale</h2>
+          <ul role="list">
+            <li><a href="https://privacy.aurastudioitalia.it">Centro Privacy</a></li><li><a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a></li><li><a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a></li><li><a href="/extras/rules.html">Regolamento AuraVerse</a></li>
+          </ul>
+        </nav>
       </div>
-      <nav class="footer-col" aria-label="Servizi">
-        <h3>Servizi</h3>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="https://apps.aurastudioitalia.it">Launchboard</a></li>
-          <li><a href="https://nyra.aurastudioitalia.it/app/">Nyra AI</a></li>
-          <li><a href="progetti.html">Tutti i progetti</a></li>
-          <li><a href="custom-sites/index.html">Ordina il tuo sito web</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Risorse">
-        <h3>Risorse</h3>
-        <ul>
-          <li><a href="timeline.html">La nostra storia</a></li>
-          <li><a href="staffapp.html">Lavora con noi</a></li>
-          <li><a href="https://support.aurastudioitalia.it">Supporto</a></li>
-          <li><a href="staff.html">Lo staff</a></li>
-          <li><a href="dona.html">Supportaci</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Legale">
-        <h3>Legale</h3>
-        <ul>
-          <li><a href="https://privacy.aurastudioitalia.it">Centro Privacy</a></li>
-          <li><a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a></li>
-          <li><a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a></li>
-        </ul>
-      </nav>
+      <div class="footer-bottom">
+        <p>© 2026 Aura Studio Italia · Codice aperto con licenze GNU</p>
+        <p>v2.0</p>
+      </div>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 Aura Studio Italia · Open source</p>
-      <p>v1.4</p>
-    </div>
-  </div>
-</footer>
+  </footer>
 </body>
 </html>

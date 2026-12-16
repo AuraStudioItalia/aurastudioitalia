@@ -1,356 +1,189 @@
 <!DOCTYPE html>
+<!-- File generato da build.mjs: modifica i sorgenti in _src/ e poi esegui `npm run build`. -->
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accedi ad Aura</title>
-    <meta name="robots" content="noindex">
-    <link rel="icon" href="/images/auranobg.png" type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
-    <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyDsrHAtIh5bsYDHa1wz0LMcmciChAoRikU",
-            authDomain: "myauraid-f03c6.firebaseapp.com",
-            projectId: "myauraid-f03c6",
-            storageBucket: "myauraid-f03c6.appspot.com",
-            messagingSenderId: "190478237725",
-            appId: "1:190478237725:web:0d39907473f511b85a06f4"
-        };
-        firebase.initializeApp(firebaseConfig);
-        const auth = firebase.auth();
-        const db = firebase.firestore();
-        
-        // Persistenza Account: Forza il salvataggio locale
-        auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://myauraid-f03c6.firebaseapp.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191119" media="(prefers-color-scheme: dark)">
+<title>Accedi o registrati | Ordina il tuo sito web | Aura</title>
+<meta name="description" content="Accedi con il tuo account Aura, o creane uno gratis, per completare l&#39;ordine del tuo sito web.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/jpeg" href="/images/aura.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;icon_names=apps,arrow_back,arrow_forward,arrow_outward,auto_awesome,balance,block,bolt,calendar_month,campaign,cancel,celebration,chat,check,check_circle,close,code,construction,content_copy,devices,diversity_3,dns,eco,emergency,error,expand_more,favorite,forum,gavel,groups,handshake,help,history,home,language,layers,lightbulb,lock,login,mail,menu,money_off,palette,payments,person_add,progress_activity,request_quote,rocket_launch,schedule,school,search,sell,send,share,shield_person,star,storefront,support_agent,timer_off,verified,verified_user,visibility_off,volunteer_activism,warning,waving_hand,work,workspace_premium&amp;display=block">
+<link rel="stylesheet" href="/assets/css/aura.css?v=33fd859c">
 
-        // Controllo Persistenza: Se l'utente è già loggato e verificato, vai in dashboard
-        auth.onAuthStateChanged((user) => {
-            if (user && user.emailVerified) {
-                window.location.href = "buy.html";
-            }
-        });
+<meta property="og:title" content="Accedi o registrati | Ordina il tuo sito web | Aura">
+<meta property="og:description" content="Accedi con il tuo account Aura, o creane uno gratis, per completare l&#39;ordine del tuo sito web.">
+<meta property="og:image" content="https://aurastudioitalia.it/images/og-aura.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il logo Aura circondato dalle icone di Nyra, Docs, Tasks e Calendar">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Aura Studio Italia">
+<meta property="og:url" content="https://aurastudioitalia.it/custom-sites/login.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 
-        function normalizeAuthError(err) {
-            if (!err) return 'UNKNOWN';
-            if (err.code === 'auth/internal-error') {
-                if (err.message?.includes('INVALID_LOGIN_CREDENTIALS')) return 'INVALID_LOGIN_CREDENTIALS';
-                return 'INTERNAL_ERROR';
-            }
-            return err.code || 'UNKNOWN';
-        }
+<script src="/assets/js/app.js?v=7e910ad7" defer></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js" defer></script>
+<script src="/assets/js/firebase-init.js?v=8ff4e399" defer></script>
+<script src="/assets/js/login.js?v=8b3a1a1d" defer></script>
 
-        function getAuthErrorMessage(code) {
-            const messages = {
-                'auth/invalid-email': 'L’email non è valida.',
-                'auth/user-not-found': 'Email o password non corretti.',
-                'auth/wrong-password': 'Email o password non corretti.',
-                'INVALID_LOGIN_CREDENTIALS': 'Email o password non corretti.',
-                'auth/user-disabled': 'Questo account è stato disabilitato.',
-                'auth/too-many-requests': 'Troppi tentativi. Riprova più tardi.',
-                'auth/network-request-failed': 'Problema di connessione.',
-                'INTERNAL_ERROR': 'Errore temporaneo. Riprova.',
-                'UNKNOWN': 'Si è verificato un errore.'
-            };
-            return messages[code] || messages.UNKNOWN;
-        }
-    </script>
-
-    <style>
-        :root {
-            --primary: #e008f6;
-            --primary-dark: #c100e0;
-            --aura-glow: rgba(224, 8, 246, 0.15);
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            
-            /* Default Dark (Originale) */
-            --bg-color: #050505;
-            --card-bg: rgba(20, 20, 20, 0.8);
-            --text-main: #ffffff;
-            --text-sub: rgba(255, 255, 255, 0.6);
-            --input-bg: rgba(255, 255, 255, 0.07);
-            --input-border: rgba(255, 255, 255, 0.1);
-            --tab-bg: rgba(255, 255, 255, 0.05);
-            --splash-bg: #000000;
-        }
-
-        /* Tema Light Adattivo */
-        @media (prefers-color-scheme: light) {
-            :root {
-                --bg-color: #f5f5f7;
-                --card-bg: rgba(255, 255, 255, 0.9);
-                --text-main: #1d1d1f;
-                --text-sub: rgba(0, 0, 0, 0.6);
-                --input-bg: rgba(0, 0, 0, 0.05);
-                --input-border: rgba(0, 0, 0, 0.1);
-                --tab-bg: rgba(0, 0, 0, 0.05);
-                --splash-bg: #ffffff;
-            }
-        }
-
-        * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            position: relative;
-            transition: background-color 0.5s ease;
-        }
-
-        .bg-glow {
-            position: absolute;
-            width: 500px; height: 500px;
-            background: radial-gradient(circle, var(--aura-glow) 0%, transparent 70%);
-            filter: blur(80px);
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        #splash {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--splash-bg); display: flex; flex-direction: column;
-            justify-content: center; align-items: center; z-index: 9999;
-            transition: opacity 0.8s ease, visibility 0.8s;
-        }
-
-        .spinner {
-            width: 40px; height: 40px;
-            border: 3px solid var(--input-border);
-            border-top: 3px solid var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-bottom: 15px;
-        }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        .auth-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            padding: 40px;
-            border-radius: 24px;
-            border: 1px solid var(--input-border);
-            width: 100%;
-            max-width: 420px;
-            z-index: 10;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-
-        .logo { width: 120px; margin-bottom: 25px; transition: var(--transition); }
-        .logo:hover { transform: scale(1.05); filter: drop-shadow(0 0 10px var(--primary)); }
-
-        h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.5px; }
-        p.subtitle { font-size: 0.9rem; color: var(--text-sub); margin-bottom: 30px; }
-
-        .tab-group {
-            display: flex;
-            background: var(--tab-bg);
-            padding: 5px;
-            border-radius: 12px;
-            margin-bottom: 30px;
-        }
-
-        .tab-btn {
-            flex: 1; padding: 10px; border: none; background: none;
-            color: var(--text-main); font-size: 0.9rem; font-weight: 500;
-            cursor: pointer; border-radius: 8px; transition: var(--transition);
-        }
-
-        .tab-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(224, 8, 246, 0.3); }
-
-        form { display: flex; flex-direction: column; gap: 15px; }
-        
-        input {
-            width: 100%; padding: 14px 16px;
-            background: var(--input-bg);
-            border: 1px solid var(--input-border);
-            border-radius: 12px; color: var(--text-main); font-size: 0.95rem;
-            transition: var(--transition);
-        }
-
-        input:focus {
-            outline: none; border-color: var(--primary);
-            background: var(--input-bg);
-            box-shadow: 0 0 0 4px rgba(224, 8, 246, 0.1);
-        }
-
-        button.main-btn {
-            background: var(--primary); color: white; border: none;
-            padding: 14px; border-radius: 12px; font-weight: 600;
-            font-size: 1rem; cursor: pointer; transition: var(--transition);
-            margin-top: 10px;
-        }
-
-        button.main-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
-
-        .footer-links { margin-top: 20px; font-size: 0.85rem; }
-        .footer-links a { color: var(--primary); text-decoration: none; font-weight: 500; }
-
-        .message {
-            font-size: 0.85rem; padding: 10px; border-radius: 8px;
-            margin-bottom: 20px; display: none;
-            animation: fadeIn 0.3s ease;
-        }
-        .message.info { display: block; background: rgba(224, 8, 246, 0.1); color: var(--primary); }
-        .message.error { display: block; background: rgba(255, 75, 43, 0.1); color: #ff4b2b; }
-
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-
-        @media (max-width: 480px) {
-            .auth-card { padding: 30px 20px; border-radius: 0; height: 100%; max-width: 100%; border: none; }
-        }
-    </style>
 </head>
 <body>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
-<div class="bg-glow"></div>
+  <header class="top-bar" id="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand" href="/" aria-label="Aura, vai alla home">
+        <img src="/images/aura.jpg" width="40" height="40" alt="">
+        <span class="brand-name">Aura</span>
+      </a>
+      <nav class="nav-bar" aria-label="Navigazione principale">
+        <ul role="list">
+          <li><a class="nav-bar-link" href="/"><span class="icon" aria-hidden="true">home</span><span>Home</span></a></li><li><a class="nav-bar-link" href="/progetti.html"><span class="icon" aria-hidden="true">apps</span><span>App e progetti</span></a></li><li><a class="nav-bar-link is-active" href="/custom-sites/index.html" aria-current="page"><span class="icon icon-filled" aria-hidden="true">language</span><span>Siti web</span></a></li><li><a class="nav-bar-link" href="/staff.html"><span class="icon" aria-hidden="true">groups</span><span>Chi siamo</span></a></li><li><a class="nav-bar-link" href="/timeline.html"><span class="icon" aria-hidden="true">history</span><span>La storia</span></a></li><li><a class="nav-bar-link" href="/dona.html"><span class="icon" aria-hidden="true">favorite</span><span>Dona</span></a></li><li><a class="nav-bar-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+        </ul>
+      </nav>
+      <div class="top-bar-actions">
+        <a class="btn btn-filled btn-s top-cta" href="https://apps.aurastudioitalia.it"><span class="btn-label">Inizia gratis</span></a>
+        <button type="button" class="icon-btn icon-btn-standard" id="menu-open" aria-label="Apri il menu" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><span class="icon" aria-hidden="true">menu</span></button>
+      </div>
+    </div>
+  </header>
 
-<div id="splash">
-    <div class="spinner"></div>
-    <p style="letter-spacing: 2px; font-size: 0.8rem; opacity: 0.6; color: var(--text-main);">Connessione al server...</p>
-</div>
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <p class="title-l" id="drawer-title">Menu</p>
+      <button type="button" class="icon-btn icon-btn-standard" id="menu-close" aria-label="Chiudi il menu"><span class="icon" aria-hidden="true">close</span></button>
+    </div>
+    <nav aria-label="Menu completo">
+      <ul role="list" class="drawer-list">
+        <li><a class="drawer-link" href="/"><span class="icon" aria-hidden="true">home</span><span>Home</span></a></li><li><a class="drawer-link" href="/progetti.html"><span class="icon" aria-hidden="true">apps</span><span>App e progetti</span></a></li><li><a class="drawer-link is-active" href="/custom-sites/index.html" aria-current="page"><span class="icon icon-filled" aria-hidden="true">language</span><span>Siti web</span></a></li><li><a class="drawer-link" href="/staff.html"><span class="icon" aria-hidden="true">groups</span><span>Chi siamo</span></a></li><li><a class="drawer-link" href="/timeline.html"><span class="icon" aria-hidden="true">history</span><span>La storia</span></a></li><li><a class="drawer-link" href="/dona.html"><span class="icon" aria-hidden="true">favorite</span><span>Dona</span></a></li><li><a class="drawer-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+      </ul>
+      <hr class="divider">
+      <p class="drawer-label">Altro</p>
+      <ul role="list" class="drawer-list">
+        <li><a class="drawer-link" href="/staffapp.html"><span class="icon" aria-hidden="true">work</span><span>Lavora con noi</span></a></li><li><a class="drawer-link" href="https://discord.gg/JQJyEuufU9"><span class="icon" aria-hidden="true">forum</span><span>Community su Discord</span></a></li><li><a class="drawer-link" href="https://github.com/AuraStudioItalia"><span class="icon" aria-hidden="true">code</span><span>Codice su GitHub</span></a></li><li><a class="drawer-link" href="https://privacy.aurastudioitalia.it"><span class="icon" aria-hidden="true">shield_person</span><span>Centro Privacy</span></a></li>
+      </ul>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn btn-filled btn-m" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">rocket_launch</span><span class="btn-label">Inizia gratis</span></a>
+    </div>
+  </dialog>
+<main id="contenuto" tabindex="-1">
 
-<div class="auth-card">
-    <img src="/images/auranobg.png" alt="Aura Logo" class="logo">
-    
-    <div class="tab-group">
-        <button id="tab-login" class="tab-btn active">Accedi</button>
-        <button id="tab-signup" class="tab-btn">Registrati</button>
+  <section class="auth wrap" aria-labelledby="auth-title">
+    <div class="auth-intro">
+      <p class="kicker">Ordina il tuo sito web</p>
+      <h1 class="headline" id="auth-title">Accedi per continuare l'ordine</h1>
+      <p class="lead">Per confermare un ordine serve un account Aura: così sappiamo chi sei e possiamo ricontattarti. È gratuito ed è lo stesso account che usi per le altre app Aura.</p>
+      <p>Vuoi solo un preventivo? Non serve l'account: <a href="/custom-sites/index.html#titolo-cta">scrivici una email</a>.</p>
     </div>
 
-    <div id="login-box">
-        <h1>Bentornato</h1>
-        <p class="subtitle">Inserisci le tue credenziali per continuare</p>
-        <div id="msg-login" class="message"></div>
-        
-        <form id="login-form">
-            <input type="email" id="l-email" placeholder="Email" required>
-            <input type="password" id="l-pass" placeholder="Password" required>
-            <button type="submit" class="main-btn">Accedi</button>
+    <div class="auth-card card card-high">
+      <div class="tabs" role="tablist" aria-label="Accesso o registrazione">
+        <button class="tab" type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="panel-login">Accedi</button>
+        <button class="tab" type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="panel-signup" tabindex="-1">Registrati</button>
+      </div>
+
+      <div class="auth-panel" role="tabpanel" id="panel-login" aria-labelledby="tab-login">
+        <h2 class="title-l">Bentornato</h2>
+        <p class="auth-sub">Inserisci email e password del tuo account Aura.</p>
+        <p class="status" id="msg-login" role="status" aria-live="polite"></p>
+        <form id="login-form" class="form" novalidate>
+          <div class="field">
+            <label class="field-label" for="l-email">Email</label>
+            <input class="field-input" type="email" id="l-email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="l-pass">Password</label>
+            <input class="field-input" type="password" id="l-pass" name="password" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn-filled btn-l" type="submit"><span class="icon" aria-hidden="true">login</span><span class="btn-label">Accedi</span></button>
         </form>
-        
-        <div class="footer-links">
-            <a href="#" id="forgot-password">Password dimenticata?</a>
-        </div>
-    </div>
+        <button class="btn btn-text btn-s" type="button" id="forgot-password"><span class="btn-label">Password dimenticata?</span></button>
+      </div>
 
-    <div id="signup-box" style="display: none;">
-        <h1>Crea Account</h1>
-        <p class="subtitle">Entra a far parte dell'universo Aura</p>
-        <div id="msg-signup" class="message"></div>
-        
-        <form id="signup-form">
-            <div style="display: flex; gap: 10px;">
-                <input type="text" id="s-nome" placeholder="Nome" required>
-                <input type="text" id="s-cognome" placeholder="Cognome" required>
+      <div class="auth-panel" role="tabpanel" id="panel-signup" aria-labelledby="tab-signup" hidden>
+        <h2 class="title-l">Crea il tuo account</h2>
+        <p class="auth-sub">Ti invieremo una email per confermare l'indirizzo.</p>
+        <p class="status" id="msg-signup" role="status" aria-live="polite"></p>
+        <form id="signup-form" class="form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="s-nome">Nome</label>
+              <input class="field-input" type="text" id="s-nome" name="given-name" autocomplete="given-name" required>
             </div>
-            <input type="email" id="s-email" placeholder="Email" required>
-            <input type="password" id="s-pass" placeholder="Password" required>
-            <button type="submit" class="main-btn">Crea Account</button>
+            <div class="field">
+              <label class="field-label" for="s-cognome">Cognome</label>
+              <input class="field-input" type="text" id="s-cognome" name="family-name" autocomplete="family-name" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="s-email">Email</label>
+            <input class="field-input" type="email" id="s-email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="s-pass">Password</label>
+            <input class="field-input" type="password" id="s-pass" name="new-password" autocomplete="new-password" minlength="6" required aria-describedby="s-pass-hint">
+            <p class="field-hint" id="s-pass-hint">Almeno 6 caratteri.</p>
+          </div>
+          <button class="btn btn-filled btn-l" type="submit"><span class="icon" aria-hidden="true">person_add</span><span class="btn-label">Crea account</span></button>
         </form>
-        
-        <p class="footer-links" style="opacity: 0.6; font-size: 0.75rem; margin-top: 25px;">
-            Registrandoti, accetti i <a href="https://privacy.aurastudioitalia.it/tos.html" target="_blank" rel="noopener">Termini</a> e la <a href="https://privacy.aurastudioitalia.it/privacypolicy.html" target="_blank" rel="noopener">Privacy</a>.
-        </p>
+        <p class="field-hint auth-legal">Registrandoti accetti i <a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a> e la <a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a>.</p>
+      </div>
     </div>
-</div>
+  </section>
+</main>
 
-<script>
-    const tabLogin = document.getElementById('tab-login');
-    const tabSignup = document.getElementById('tab-signup');
-    const loginBox = document.getElementById('login-box');
-    const signupBox = document.getElementById('signup-box');
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/images/aura.jpg" width="40" height="40" alt="">
+            <span class="brand-name">Aura Studio Italia</span>
+          </a>
+          <p>Un collettivo di giovani sviluppatori italiani. Creiamo app gratuite e open source per semplificare la vita di tutti i giorni.</p>
+          <ul class="socials" role="list" aria-label="Aura sui social">
+            <li><a class="icon-btn icon-btn-tonal" href="https://discord.gg/JQJyEuufU9" aria-label="Discord"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://instagram.com/aurastudio.italia" aria-label="Instagram"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://tiktok.com/@aurastudio.italia" aria-label="TikTok"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://youtube.com/@aurastudio.italia" aria-label="YouTube"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://github.com/AuraStudioItalia" aria-label="GitHub"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+          </ul>
+        </div>
 
-    // Switch Tab
-    tabLogin.onclick = () => {
-        tabLogin.classList.add('active'); tabSignup.classList.remove('active');
-        loginBox.style.display = 'block'; signupBox.style.display = 'none';
-    };
-    tabSignup.onclick = () => {
-        tabSignup.classList.add('active'); tabLogin.classList.remove('active');
-        loginBox.style.display = 'none'; signupBox.style.display = 'block';
-    };
-
-    function showMsg(boxId, text, isError = false) {
-        const el = document.getElementById(boxId);
-        el.textContent = text;
-        el.className = isError ? 'message error' : 'message info';
-    }
-
-    // Logic Login
-    document.getElementById('login-form').onsubmit = (e) => {
-        e.preventDefault();
-        const email = document.getElementById('l-email').value;
-        const pass = document.getElementById('l-pass').value;
-
-        showMsg('msg-login', 'Verifica in corso...');
-        auth.signInWithEmailAndPassword(email, pass)
-            .then(async (userCredential) => {
-                if (!userCredential.user.emailVerified) {
-                    showMsg('msg-login', 'Verifica la tua email prima di entrare.', true);
-                    await auth.signOut();
-                } else {
-                    window.location.href = "buy.html";
-                }
-            })
-            .catch(err => showMsg('msg-login', getAuthErrorMessage(normalizeAuthError(err)), true));
-    };
-
-    // Logic Signup
-    document.getElementById('signup-form').onsubmit = (e) => {
-        e.preventDefault();
-        const email = document.getElementById('s-email').value;
-        const pass = document.getElementById('s-pass').value;
-
-        showMsg('msg-signup', 'Creazione account...');
-        auth.createUserWithEmailAndPassword(email, pass)
-            .then(async (res) => {
-    const user = res.user;
-
-    // 🔥 CREA /users/{UID}
-    await db.collection("users").doc(user.uid).set({
-        nome: document.getElementById('s-nome').value,
-        cognome: document.getElementById('s-cognome').value,
-        saldo: 0
-    });
-
-    await user.sendEmailVerification();
-
-    showMsg('msg-signup', 'Email di verifica inviata! Controlla la posta.');
-    setTimeout(() => tabLogin.click(), 3000);
-})
-            .catch(err => showMsg('msg-signup', getAuthErrorMessage(normalizeAuthError(err)), true));
-    };
-
-    // Password Reset
-    document.getElementById('forgot-password').onclick = (e) => {
-        e.preventDefault();
-        const email = document.getElementById('l-email').value;
-        if(!email) return showMsg('msg-login', 'Inserisci la tua email sopra.', true);
-        auth.sendPasswordResetEmail(email)
-            .then(() => showMsg('msg-login', 'Link di recupero inviato!'))
-            .catch(err => showMsg('msg-login', 'Errore nell\'invio del link.', true));
-    };
-
-    // Splash Control
-    window.onload = () => {
-        setTimeout(() => {
-            const splash = document.getElementById('splash');
-            splash.style.opacity = '0';
-            setTimeout(() => splash.style.visibility = 'hidden', 800);
-        }, 1500); 
-    };
-</script>
-
+        <nav class="footer-col" aria-labelledby="footer-col-0">
+          <h2 class="title-s" id="footer-col-0">Servizi</h2>
+          <ul role="list">
+            <li><a href="https://apps.aurastudioitalia.it">Launchboard</a></li><li><a href="https://nyra.aurastudioitalia.it/app/">Nyra AI</a></li><li><a href="/progetti.html">Tutte le app</a></li><li><a href="/custom-sites/index.html">Ordina il tuo sito web</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-1">
+          <h2 class="title-s" id="footer-col-1">Aura</h2>
+          <ul role="list">
+            <li><a href="/timeline.html">La nostra storia</a></li><li><a href="/staff.html">Lo staff</a></li><li><a href="/staffapp.html">Lavora con noi</a></li><li><a href="/dona.html">Sostienici</a></li><li><a href="https://support.aurastudioitalia.it">Supporto</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-2">
+          <h2 class="title-s" id="footer-col-2">Legale</h2>
+          <ul role="list">
+            <li><a href="https://privacy.aurastudioitalia.it">Centro Privacy</a></li><li><a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a></li><li><a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a></li><li><a href="/extras/rules.html">Regolamento AuraVerse</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Aura Studio Italia · Codice aperto con licenze GNU</p>
+        <p>v2.0</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

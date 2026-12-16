@@ -1,260 +1,209 @@
 <!DOCTYPE html>
+<!-- File generato da build.mjs: modifica i sorgenti in _src/ e poi esegui `npm run build`. -->
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Il team Aura | Staff e collaborazioni</title>
-    <meta name="description" content="Conosci il team Aura e scopri le opportunità di collaborazione, partnership e contenuti sponsorizzati.">
-    <link rel="canonical" href="https://aurastudioitalia.it/staff.html">
-    <meta property="og:title" content="Il team Aura | Staff e collaborazioni">
-    <meta property="og:description" content="Conosci il team Aura e scopri le opportunità di collaborazione, partnership e contenuti sponsorizzati.">
-    <meta property="og:image" content="https://aurastudioitalia.it/images/og-aura.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:url" content="https://aurastudioitalia.it/staff.html">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="it_IT">
-    <meta property="og:site_name" content="Aura Studio Italia">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/png" href="images/aura.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg-color: #f8f9fa;
-            --card-bg: rgba(255, 255, 255, 0.7);
-            --text-main: #2d3436;
-            --text-muted: #636e72;
-            --accent: #F05BFF;
-            --accent-soft: rgba(240, 91, 255, 0.1);
-            --nav-bg: rgba(255, 255, 255, 0.8);
-            --border-color: rgba(0,0,0,0.05);
-            --shadow: 0 10px 30px rgba(0,0,0,0.05);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191119" media="(prefers-color-scheme: dark)">
+<title>Il team Aura | Staff e collaborazioni</title>
+<meta name="description" content="Conosci le persone che costruiscono Aura e scopri come collaborare con noi: partnership, contenuti sponsorizzati e candidature per entrare nel team.">
+<link rel="canonical" href="https://aurastudioitalia.it/staff.html">
+<link rel="icon" type="image/jpeg" href="/images/aura.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;icon_names=apps,arrow_back,arrow_forward,arrow_outward,auto_awesome,balance,block,bolt,calendar_month,campaign,cancel,celebration,chat,check,check_circle,close,code,construction,content_copy,devices,diversity_3,dns,eco,emergency,error,expand_more,favorite,forum,gavel,groups,handshake,help,history,home,language,layers,lightbulb,lock,login,mail,menu,money_off,palette,payments,person_add,progress_activity,request_quote,rocket_launch,schedule,school,search,sell,send,share,shield_person,star,storefront,support_agent,timer_off,verified,verified_user,visibility_off,volunteer_activism,warning,waving_hand,work,workspace_premium&amp;display=block">
+<link rel="stylesheet" href="/assets/css/aura.css?v=33fd859c">
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-color: #0f0f12;
-                --card-bg: rgba(30, 30, 35, 0.7);
-                --text-main: #f5f5f7;
-                --text-muted: #a1a1a6;
-                --nav-bg: rgba(15, 15, 18, 0.8);
-                --border-color: rgba(255,255,255,0.05);
-                --shadow: 0 10px 40px rgba(0,0,0,0.3);
-            }
-        }
+<meta property="og:title" content="Il team Aura | Staff e collaborazioni">
+<meta property="og:description" content="Conosci le persone che costruiscono Aura e scopri come collaborare con noi: partnership, contenuti sponsorizzati e candidature per entrare nel team.">
+<meta property="og:image" content="https://aurastudioitalia.it/images/og-aura.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il logo Aura circondato dalle icone di Nyra, Docs, Tasks e Calendar">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Aura Studio Italia">
+<meta property="og:url" content="https://aurastudioitalia.it/staff.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            background-color: var(--bg-color); 
-            color: var(--text-main); 
-            font-family: 'Poppins', sans-serif; 
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+<script src="/assets/js/app.js?v=7e910ad7" defer></script>
 
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 25px; }
-
-        /* Navigation Minimal */
-        .main-header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px 25px; position: fixed; top: 20px; left: 50%;
-            transform: translateX(-50%); width: 90%; max-width: 1100px;
-            z-index: 1000; background: var(--nav-bg); backdrop-filter: blur(15px);
-            border-radius: 50px; border: 1px solid var(--border-color); box-shadow: var(--shadow);
-        }
-        .logo img { max-height: 40px; border-radius: 50%; }
-        .back-btn { 
-            text-decoration: none; color: var(--text-main); font-weight: 600; 
-            font-size: 0.9rem; display: flex; align-items: center; gap: 8px;
-        }
-
-        /* Header Sezione */
-        .page-header { padding: 160px 0 60px; text-align: center; }
-        .page-header h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; }
-        .page-header p { color: var(--text-muted); font-size: 1.1rem; margin-top: 15px; max-width: 600px; margin-inline: auto; }
-
-        /* Team Grid */
-        .team-section { padding-bottom: 100px; }
-        .team-grid {
-            display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 30px;
-        }
-        .member {
-            background: var(--card-bg); padding: 40px 20px; border-radius: 40px;
-            border: 1px solid var(--border-color); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            text-align: center; backdrop-filter: blur(10px);
-        }
-        .member:hover { 
-            transform: translateY(-12px); 
-            border-color: var(--accent); 
-            box-shadow: var(--shadow);
-        }
-        .member img { 
-            width: 110px; height: 110px; border-radius: 50%; 
-            margin-bottom: 20px; padding: 5px; 
-            border: 2px solid var(--accent-soft);
-            object-fit: cover;
-        }
-        .member h4 { font-size: 1.3rem; font-weight: 700; margin-bottom: 5px; }
-        .member span { 
-            display: inline-block; font-size: 0.75rem; 
-            color: var(--accent); font-weight: 700; 
-            text-transform: uppercase; letter-spacing: 1px;
-            background: var(--accent-soft);
-            padding: 4px 12px;
-            border-radius: 20px;
-        }
-
-        .collaboration {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            align-items: center;
-            gap: 32px;
-            padding: 36px 0;
-            margin-bottom: 56px;
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-        }
-        .collaboration h2 { font-size: 1.6rem; margin-bottom: 8px; }
-        .collaboration p { max-width: 650px; color: var(--text-muted); }
-        .collaboration-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 20px;
-            margin-top: 14px;
-            list-style: none;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-        }
-        .collaboration-list i { color: var(--accent); margin-right: 6px; }
-        .collaboration-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
-        .btn-collaboration, .btn-apply {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            min-height: 46px;
-            padding: 12px 24px;
-            background: var(--accent);
-            color: white;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: 600;
-            transition: 0.2s ease;
-        }
-        .btn-collaboration:hover, .btn-apply:hover { opacity: 0.9; transform: translateY(-2px); }
-        .btn-secondary-link {
-            color: var(--text-muted);
-            text-align: center;
-            font-size: 0.85rem;
-            text-decoration: none;
-        }
-        .btn-secondary-link:hover { color: var(--accent); }
-
-        /* Join Section */
-        .join-us {
-            background: var(--accent-soft);
-            padding: 60px;
-            border-radius: 40px;
-            text-align: center;
-            margin-bottom: 80px;
-            border: 1px dashed var(--accent);
-        }
-        .join-us h2 { margin-bottom: 15px; }
-        .join-us .btn-apply { margin-top: 20px; }
-
-        @media (max-width: 768px) {
-            .page-header h1 { font-size: 2.5rem; }
-            .team-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
-            .member { padding: 30px 15px; }
-            .member img { width: 80px; height: 80px; }
-            .collaboration { grid-template-columns: 1fr; gap: 20px; }
-            .collaboration-actions { align-items: flex-start; }
-        }
-
-        @media (max-width: 480px) {
-            .team-grid { grid-template-columns: 1fr; }
-            .join-us { padding: 40px 24px; }
-        }
-    </style>
 </head>
 <body>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
-    <header class="main-header">
-        <div class="logo"><img src="images/aura.jpg" alt="Aura Logo"></div>
-        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Torna alla Home</a>
+  <header class="top-bar" id="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand" href="/" aria-label="Aura, vai alla home">
+        <img src="/images/aura.jpg" width="40" height="40" alt="">
+        <span class="brand-name">Aura</span>
+      </a>
+      <nav class="nav-bar" aria-label="Navigazione principale">
+        <ul role="list">
+          <li><a class="nav-bar-link" href="/"><span class="icon" aria-hidden="true">home</span><span>Home</span></a></li><li><a class="nav-bar-link" href="/progetti.html"><span class="icon" aria-hidden="true">apps</span><span>App e progetti</span></a></li><li><a class="nav-bar-link" href="/custom-sites/index.html"><span class="icon" aria-hidden="true">language</span><span>Siti web</span></a></li><li><a class="nav-bar-link is-active" href="/staff.html" aria-current="page"><span class="icon icon-filled" aria-hidden="true">groups</span><span>Chi siamo</span></a></li><li><a class="nav-bar-link" href="/timeline.html"><span class="icon" aria-hidden="true">history</span><span>La storia</span></a></li><li><a class="nav-bar-link" href="/dona.html"><span class="icon" aria-hidden="true">favorite</span><span>Dona</span></a></li><li><a class="nav-bar-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+        </ul>
+      </nav>
+      <div class="top-bar-actions">
+        <a class="btn btn-filled btn-s top-cta" href="https://apps.aurastudioitalia.it"><span class="btn-label">Inizia gratis</span></a>
+        <button type="button" class="icon-btn icon-btn-standard" id="menu-open" aria-label="Apri il menu" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><span class="icon" aria-hidden="true">menu</span></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <p class="title-l" id="drawer-title">Menu</p>
+      <button type="button" class="icon-btn icon-btn-standard" id="menu-close" aria-label="Chiudi il menu"><span class="icon" aria-hidden="true">close</span></button>
+    </div>
+    <nav aria-label="Menu completo">
+      <ul role="list" class="drawer-list">
+        <li><a class="drawer-link" href="/"><span class="icon" aria-hidden="true">home</span><span>Home</span></a></li><li><a class="drawer-link" href="/progetti.html"><span class="icon" aria-hidden="true">apps</span><span>App e progetti</span></a></li><li><a class="drawer-link" href="/custom-sites/index.html"><span class="icon" aria-hidden="true">language</span><span>Siti web</span></a></li><li><a class="drawer-link is-active" href="/staff.html" aria-current="page"><span class="icon icon-filled" aria-hidden="true">groups</span><span>Chi siamo</span></a></li><li><a class="drawer-link" href="/timeline.html"><span class="icon" aria-hidden="true">history</span><span>La storia</span></a></li><li><a class="drawer-link" href="/dona.html"><span class="icon" aria-hidden="true">favorite</span><span>Dona</span></a></li><li><a class="drawer-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+      </ul>
+      <hr class="divider">
+      <p class="drawer-label">Altro</p>
+      <ul role="list" class="drawer-list">
+        <li><a class="drawer-link" href="/staffapp.html"><span class="icon" aria-hidden="true">work</span><span>Lavora con noi</span></a></li><li><a class="drawer-link" href="https://discord.gg/JQJyEuufU9"><span class="icon" aria-hidden="true">forum</span><span>Community su Discord</span></a></li><li><a class="drawer-link" href="https://github.com/AuraStudioItalia"><span class="icon" aria-hidden="true">code</span><span>Codice su GitHub</span></a></li><li><a class="drawer-link" href="https://privacy.aurastudioitalia.it"><span class="icon" aria-hidden="true">shield_person</span><span>Centro Privacy</span></a></li>
+      </ul>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn btn-filled btn-m" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">rocket_launch</span><span class="btn-label">Inizia gratis</span></a>
+    </div>
+  </dialog>
+<main id="contenuto" tabindex="-1">
+
+    <header class="page-hero wrap">
+      <div class="page-hero-copy">
+        <p class="kicker">Chi siamo</p>
+        <h1 class="display">Le persone che costruiscono <span class="grad">Aura</span></h1>
+        <p class="lead">Siamo un gruppo di volontari da diverse parti d'Italia, con competenze in sviluppo, design, coordinamento e community. Ci dividiamo il lavoro sui progetti dell'ecosistema Aura nel tempo libero.</p>
+
+      </div>
+      <div class="page-hero-art" aria-hidden="true">
+        <span class="hero-shape shape-cookie12"></span>
+        <span class="hero-shape-icon"><span class="icon icon-filled" aria-hidden="true">groups</span></span>
+      </div>
     </header>
 
-    <main class="container">
-        <section class="page-header">
-            <h1>Le persone che costruiscono <span style="color:var(--accent)">Aura</span></h1>
-            <p>Un team con competenze in sviluppo, design, coordinamento e community, al lavoro sui progetti digitali dell'ecosistema Aura.</p>
-        </section>
+  <section class="section-tight wrap" aria-labelledby="titolo-team">
 
-        <section class="team-section">
-            <div class="team-grid">
-                <div class="member">
-                    <img src="images/staffers/anto.png" alt="Anto">
-                    <h4>Anto</h4>
-                    <span>Owner & Developer</span>
-                </div>
-                <div class="member">
-                    <img src="images/staffers/giuse.png" alt="Giuse">
-                    <h4>Giuse</h4>
-                    <span>Co-Owner & Staff Coord.</span>
-                </div>
-                <div class="member">
-                    <img src="images/staffers/matteo.png" alt="Matteo">
-                    <h4>Matteo</h4>
-                    <span>Head Developer</span>
-                </div>
-                <div class="member">
-                    <img src="images/staffers/adam.png" alt="Adam">
-                    <h4>Adam</h4>
-                    <span>Designer</span>
-                </div>
-                <div class="member">
-                    <img src="images/staffers/anto-l.png" alt="Anto L.">
-                    <h4>Anto L.</h4>
-                    <span>Support Manager</span>
-                </div>
-                <div class="member">
-                    <img src="images/staffers/peppe.png" alt="Giuseppe">
-                    <h4>Giuseppe</h4>
-                    <span>Community Mod</span>
-                </div>
-            </div>
-        </section>
+    <div class="section-head reveal">
 
-        <section class="collaboration" aria-labelledby="collaboration-title">
-            <div>
-                <h2 id="collaboration-title">Porta il tuo brand nella community Aura</h2>
-                <p>Valutiamo collaborazioni coerenti con i nostri progetti e con il pubblico della community. Raccontaci il tuo obiettivo: definiremo insieme formato, canali e risultati da misurare.</p>
-                <ul class="collaboration-list">
-                    <li><i class="fa-solid fa-bullhorn"></i>Contenuti sponsorizzati</li>
-                    <li><i class="fa-solid fa-handshake"></i>Partnership di progetto</li>
-                    <li><i class="fa-solid fa-users"></i>Iniziative per la community</li>
-                </ul>
-            </div>
-            <div class="collaboration-actions">
-                <a href="mailto:support@aurastudioitalia.it?subject=Proposta%20di%20collaborazione%20con%20Aura&amp;body=Ciao%20Aura%2C%0A%0Avorrei%20proporre%20una%20collaborazione.%0A%0A" class="btn-collaboration">
-                    <i class="fa-regular fa-envelope"></i> Invia una email
-                </a>
-                <a href="https://aurastudioitalia.it/" class="btn-secondary-link">Scopri i progetti Aura</a>
-            </div>
-        </section>
+      <h2 id="titolo-team" class="headline">Il team</h2>
+      <p class="lead">Chi fa cosa, oggi.</p>
+    </div>
 
-        <section class="join-us">
-            <h2>Vuoi contribuire al team?</h2>
-            <p>Se hai competenze in sviluppo, design o community e vuoi dare una mano ai progetti Aura, inviaci la tua candidatura.</p>
-            <a href="staffapp.html" class="btn-apply"><i class="fa-solid fa-arrow-right"></i> Invia la tua candidatura</a>
-        </section>
-    </main>
+    <ul class="team" role="list">
 
+        <li class="member reveal">
+          <img class="avatar" src="/images/staffers/anto.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+          <h3 class="title-m">Anto</h3>
+          <p>Owner e sviluppatore</p>
+        </li>
+        <li class="member reveal">
+          <img class="avatar" src="/images/staffers/giuse.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+          <h3 class="title-m">Giuse</h3>
+          <p>Co-owner e coordinamento staff</p>
+        </li>
+        <li class="member reveal">
+          <img class="avatar" src="/images/staffers/matteo.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+          <h3 class="title-m">Matteo</h3>
+          <p>Head developer</p>
+        </li>
+        <li class="member reveal">
+          <img class="avatar" src="/images/staffers/adam.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+          <h3 class="title-m">Adam</h3>
+          <p>Designer</p>
+        </li>
+        <li class="member reveal">
+          <img class="avatar" src="/images/staffers/anto-l.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+          <h3 class="title-m">Anto L.</h3>
+          <p>Support manager</p>
+        </li>
+        <li class="member reveal">
+          <img class="avatar" src="/images/staffers/peppe.png" width="112" height="112" alt="" loading="lazy" decoding="async">
+          <h3 class="title-m">Giuseppe</h3>
+          <p>Moderatore della community</p>
+        </li>
+    </ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="titolo-collabora">
+    <div class="panel-2 card card-high reveal">
+      <div>
+        <p class="kicker">Collaborazioni</p>
+        <h2 class="headline" id="titolo-collabora">Porta il tuo brand nella community Aura</h2>
+        <p class="lead">Valutiamo collaborazioni coerenti con i nostri progetti e con chi ci segue. Raccontaci il tuo obiettivo: definiremo insieme formato, canali e risultati da misurare.</p>
+        <ul class="check-list" role="list">
+          <li><span class="icon" aria-hidden="true">campaign</span>Contenuti sponsorizzati</li>
+          <li><span class="icon" aria-hidden="true">handshake</span>Partnership di progetto</li>
+          <li><span class="icon" aria-hidden="true">diversity_3</span>Iniziative per la community</li>
+        </ul>
+      </div>
+      <div class="panel-2-actions">
+        <a class="btn btn-filled btn-l" href="mailto:support@aurastudioitalia.it?subject=Proposta%20di%20collaborazione%20con%20Aura&amp;body=Ciao%20Aura%2C%0A%0Avorrei%20proporre%20una%20collaborazione.%0A%0A"><span class="icon" aria-hidden="true">mail</span><span class="btn-label">Scrivici una email</span></a>
+        <p class="field-hint">Si apre il tuo programma di posta con un messaggio già impostato per support@aurastudioitalia.it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight wrap" aria-labelledby="titolo-unisciti">
+    <div class="callout card card-primary reveal">
+      <span class="icon icon-filled" aria-hidden="true">waving_hand</span>
+      <div>
+        <h2 class="title-l" id="titolo-unisciti">Vuoi entrare nel team?</h2>
+        <p>Se te la cavi con sviluppo, design o gestione di una community e vuoi dare una mano ai progetti Aura, mandaci la tua candidatura: bastano pochi minuti.</p>
+      </div>
+      <div class="callout-actions">
+        <a class="btn btn-filled btn-m" href="/staffapp.html"><span class="btn-label">Invia la candidatura</span><span class="icon" aria-hidden="true">arrow_forward</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/images/aura.jpg" width="40" height="40" alt="">
+            <span class="brand-name">Aura Studio Italia</span>
+          </a>
+          <p>Un collettivo di giovani sviluppatori italiani. Creiamo app gratuite e open source per semplificare la vita di tutti i giorni.</p>
+          <ul class="socials" role="list" aria-label="Aura sui social">
+            <li><a class="icon-btn icon-btn-tonal" href="https://discord.gg/JQJyEuufU9" aria-label="Discord"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://instagram.com/aurastudio.italia" aria-label="Instagram"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://tiktok.com/@aurastudio.italia" aria-label="TikTok"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://youtube.com/@aurastudio.italia" aria-label="YouTube"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://github.com/AuraStudioItalia" aria-label="GitHub"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+          </ul>
+        </div>
+
+        <nav class="footer-col" aria-labelledby="footer-col-0">
+          <h2 class="title-s" id="footer-col-0">Servizi</h2>
+          <ul role="list">
+            <li><a href="https://apps.aurastudioitalia.it">Launchboard</a></li><li><a href="https://nyra.aurastudioitalia.it/app/">Nyra AI</a></li><li><a href="/progetti.html">Tutte le app</a></li><li><a href="/custom-sites/index.html">Ordina il tuo sito web</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-1">
+          <h2 class="title-s" id="footer-col-1">Aura</h2>
+          <ul role="list">
+            <li><a href="/timeline.html">La nostra storia</a></li><li><a href="/staff.html">Lo staff</a></li><li><a href="/staffapp.html">Lavora con noi</a></li><li><a href="/dona.html">Sostienici</a></li><li><a href="https://support.aurastudioitalia.it">Supporto</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-2">
+          <h2 class="title-s" id="footer-col-2">Legale</h2>
+          <ul role="list">
+            <li><a href="https://privacy.aurastudioitalia.it">Centro Privacy</a></li><li><a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a></li><li><a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a></li><li><a href="/extras/rules.html">Regolamento AuraVerse</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Aura Studio Italia · Codice aperto con licenze GNU</p>
+        <p>v2.0</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

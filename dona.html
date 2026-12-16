@@ -1,513 +1,216 @@
 <!DOCTYPE html>
+<!-- File generato da build.mjs: modifica i sorgenti in _src/ e poi esegui `npm run build`. -->
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dona ad Aura</title>
-    <link rel="icon" type="image/png" href="images/aura.jpg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    
-    <meta name="description" content="Supporta Aura. Fai una donazione tramite Ko-fi o Bitcoin per aiutare lo sviluppo dei nostri progetti open source.">
-    <link rel="canonical" href="https://aurastudioitalia.it/dona.html">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff7fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191119" media="(prefers-color-scheme: dark)">
+<title>Sostieni Aura | Dona con Ko-fi o Bitcoin</title>
+<meta name="description" content="Aura è gratuita e senza investitori. Con una donazione su Ko-fi o in Bitcoin aiuti a pagare server e sviluppo dei nostri progetti open source.">
+<link rel="canonical" href="https://aurastudioitalia.it/dona.html">
+<link rel="icon" type="image/jpeg" href="/images/aura.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&amp;icon_names=apps,arrow_back,arrow_forward,arrow_outward,auto_awesome,balance,block,bolt,calendar_month,campaign,cancel,celebration,chat,check,check_circle,close,code,construction,content_copy,devices,diversity_3,dns,eco,emergency,error,expand_more,favorite,forum,gavel,groups,handshake,help,history,home,language,layers,lightbulb,lock,login,mail,menu,money_off,palette,payments,person_add,progress_activity,request_quote,rocket_launch,schedule,school,search,sell,send,share,shield_person,star,storefront,support_agent,timer_off,verified,verified_user,visibility_off,volunteer_activism,warning,waving_hand,work,workspace_premium&amp;display=block">
+<link rel="stylesheet" href="/assets/css/aura.css?v=33fd859c">
 
-    <meta property="og:title" content="Dona ad Aura">
-    <meta property="og:description" content="Aiutaci a sostenere il progetto. Fai una donazione tramite Ko-fi o Bitcoin.">
-    <meta property="og:image" content="https://aurastudioitalia.it/images/og-aura.jpg">
-    <meta property="og:url" content="https://aurastudioitalia.it/dona.html">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Sostieni Aura | Dona con Ko-fi o Bitcoin">
+<meta property="og:description" content="Aura è gratuita e senza investitori. Con una donazione su Ko-fi o in Bitcoin aiuti a pagare server e sviluppo dei nostri progetti open source.">
+<meta property="og:image" content="https://aurastudioitalia.it/images/og-aura.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Il logo Aura circondato dalle icone di Nyra, Docs, Tasks e Calendar">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Aura Studio Italia">
+<meta property="og:url" content="https://aurastudioitalia.it/dona.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 
-    <style>
-        :root {
-            --bg-color: #f8f9fa;
-            --card-bg: rgba(255, 255, 255, 0.7);
-            --text-main: #2d3436;
-            --text-muted: #636e72;
-            --accent: #F05BFF;
-            --accent-soft: rgba(240, 91, 255, 0.1);
-            --nav-bg: rgba(255, 255, 255, 0.8);
-            --border-color: rgba(0,0,0,0.06);
-            --shadow: 0 10px 30px rgba(0,0,0,0.06);
-            --grid-color: rgba(240, 91, 255, 0.07);
-        }
+<script src="/assets/js/app.js?v=7e910ad7" defer></script>
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-color: #0f0f12;
-                --card-bg: rgba(30, 30, 35, 0.7);
-                --text-main: #f5f5f7;
-                --text-muted: #a1a1a6;
-                --nav-bg: rgba(15, 15, 18, 0.85);
-                --border-color: rgba(255,255,255,0.06);
-                --shadow: 0 10px 40px rgba(0,0,0,0.3);
-                --grid-color: rgba(240, 91, 255, 0.1);
-            }
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .glass-grid {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100vh;
-            background-image: 
-                linear-gradient(var(--grid-color) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: linear-gradient(to bottom, black 0%, transparent 80%);
-            -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 80%);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            top: -15%; left: -10%;
-            width: 45%; height: 45%;
-            background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-            z-index: -2;
-            animation: blobDrift 20s ease-in-out infinite alternate;
-        }
-        body::after {
-            content: "";
-            position: fixed;
-            bottom: -10%; right: -5%;
-            width: 35%; height: 35%;
-            background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-            z-index: -2;
-            animation: blobDrift 25s ease-in-out infinite alternate-reverse;
-        }
-        @keyframes blobDrift {
-            from { transform: translate(0, 0) scale(1); }
-            to   { transform: translate(30px, 20px) scale(1.1); }
-        }
-
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 25px; }
-
-        /* ─── Header ─── */
-        .main-header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 12px 22px; position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-            width: 90%; max-width: 1100px; z-index: 1000;
-            background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border-radius: 50px; border: 1px solid var(--border-color);
-            box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.1);
-            transition: top 0.3s ease, padding 0.3s ease;
-        }
-        .main-header.scrolled { top: 10px; }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .logo img { max-height: 38px; border-radius: 50%; }
-        .logo-name { font-weight: 800; font-size: 1rem; color: var(--text-main); }
-        .header-right { display: flex; align-items: center; gap: 10px; }
-        
-        .header-donate-btn {
-            padding: 8px 18px; border-radius: 30px;
-            background: linear-gradient(135deg, #F05BFF, #b44fff); color: white;
-            font-weight: 600; font-size: 0.8rem; border: none; cursor: pointer;
-            font-family: 'Poppins', sans-serif; display: flex; align-items: center; gap: 6px;
-            transition: all 0.2s; box-shadow: 0 4px 14px rgba(240,91,255,0.3); text-decoration: none;
-        }
-        .header-donate-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(240,91,255,0.4); }
-
-        .menu-btn {
-            background: none; border: none; cursor: pointer; padding: 6px;
-            display: flex; flex-direction: column; gap: 5px; outline: none;
-        }
-        .menu-btn span {
-            width: 24px; height: 2px; background: var(--text-main);
-            border-radius: 2px; transition: 0.3s; transform-origin: center;
-        }
-        .menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .menu-btn.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-        .menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-        /* ─── Sidebar ─── */
-        .sidebar-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.35); backdrop-filter: blur(4px);
-            z-index: 1500; opacity: 0; pointer-events: none; transition: opacity 0.35s;
-        }
-        .sidebar-overlay.visible { opacity: 1; pointer-events: all; }
-
-        .sidebar {
-            position: fixed; top: 0; right: -100%; width: 300px; height: 100%;
-            background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            z-index: 2000; padding: 40px 32px; transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            border-left: 1px solid var(--border-color); display: flex; flex-direction: column;
-        }
-        .sidebar.open { right: 0; }
-        .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-        .sidebar-brand { font-weight: 800; font-size: 1.1rem; color: var(--accent); }
-        
-        .close-menu-btn {
-            background: none; border: 1px solid var(--border-color); border-radius: 10px;
-            width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
-            color: var(--text-muted); font-size: 20px; cursor: pointer; transition: all 0.2s;
-        }
-        .close-menu-btn:hover { color: var(--text-main); background: var(--accent-soft); border-color: var(--accent); }
-        
-        .sidebar ul { list-style: none; flex: 1; }
-        .sidebar ul li { border-bottom: 1px solid var(--border-color); opacity: 0; transform: translateX(16px); transition: opacity 0.3s, transform 0.3s; }
-        .sidebar.open ul li { opacity: 1; transform: translateX(0); }
-        .sidebar ul li a {
-            color: var(--text-muted); text-decoration: none; font-size: 0.95rem;
-            font-weight: 600; display: flex; align-items: center; gap: 14px; padding: 14px 0; transition: all 0.25s;
-        }
-        .sidebar ul li a:hover { color: var(--accent); padding-left: 6px; }
-        .sidebar ul li a .nav-icon {
-            width: 30px; height: 30px; background: var(--accent-soft); border-radius: 8px;
-            display: flex; align-items: center; justify-content: center; font-size: 13px;
-            color: var(--accent); flex-shrink: 0; transition: 0.2s;
-        }
-        .sidebar ul li a:hover .nav-icon { background: var(--accent); color: white; }
-        .sidebar-footer { padding-top: 24px; border-top: 1px solid var(--border-color); }
-        .sidebar-footer a { font-size: 0.8rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
-        .sidebar-footer a:hover { color: var(--accent); }
-
-        /* ─── Hero ─── */
-        .hero { padding: 185px 0 60px; text-align: center; }
-        .hero-badge {
-            display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px 6px 10px;
-            border-radius: 50px; border: 1px solid rgba(240, 91, 255, 0.25);
-            background: var(--accent-soft); font-size: 0.78rem; font-weight: 600;
-            color: var(--accent); margin-bottom: 28px; animation: fadeUp 0.7s ease both;
-        }
-        .hero-badge-dot {
-            width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
-            animation: pulse 2s ease-in-out infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.7); }
-        }
-        h1 { font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 800; line-height: 1.08; margin-bottom: 24px; animation: fadeUp 0.7s 0.1s ease both; }
-        .highlight {
-            background: linear-gradient(135deg, #F05BFF, #b44fff, #F05BFF);
-            background-size: 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text; animation: shimmer 5s ease-in-out infinite;
-        }
-        @keyframes shimmer { 0%, 100% { background-position: 0%; } 50% { background-position: 100%; } }
-        .hero p { max-width: 580px; margin: 0 auto 42px; color: var(--text-muted); font-size: 1.05rem; font-weight: 300; animation: fadeUp 0.7s 0.2s ease both; }
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* ─── Buttons ─── */
-        .btn {
-            padding: 13px 28px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
-            transition: all 0.25s; display: inline-flex; align-items: center; gap: 8px; margin: 8px;
-            font-family: 'Poppins', sans-serif; cursor: pointer; border: none;
-        }
-        .btn-primary { background: var(--accent); color: white; box-shadow: 0 8px 24px rgba(240, 91, 255, 0.3); }
-        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(240, 91, 255, 0.4); }
-        .btn-secondary { border: 1px solid var(--border-color); color: var(--text-main); background: var(--card-bg); backdrop-filter: blur(10px); }
-        .btn-secondary:hover { background: var(--accent-soft); border-color: rgba(240, 91, 255, 0.3); transform: translateY(-2px); }
-
-        /* ─── Cards ─── */
-        section { padding: 40px 0 80px; }
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; max-width: 900px; margin: 0 auto; }
-        .card {
-            background: var(--card-bg); padding: 46px 36px; border-radius: 28px; border: 1px solid var(--border-color);
-            text-align: center; transition: all 0.3s; display: flex; flex-direction: column; align-items: center;
-            backdrop-filter: blur(10px); position: relative; overflow: hidden;
-        }
-        .card::before {
-            content: ''; position: absolute; inset: 0; border-radius: 28px;
-            background: linear-gradient(135deg, var(--accent-soft), transparent 60%);
-            opacity: 0; transition: opacity 0.3s;
-        }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.1), 0 0 0 1px rgba(240,91,255,0.15); border-color: rgba(240, 91, 255, 0.2); }
-        .card:hover::before { opacity: 1; }
-        .card-icon { font-size: 3.5rem; margin-bottom: 24px; position: relative; z-index: 1; }
-        .card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; position: relative; z-index: 1; }
-        .card p { font-size: 0.95rem; color: var(--text-muted); font-weight: 300; margin-bottom: 28px; position: relative; z-index: 1; line-height: 1.7; flex: 1; }
-        
-        /* ─── BTC Box ─── */
-        .btc-box {
-            background: rgba(0,0,0,0.03); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px;
-            font-family: 'Courier New', monospace; font-size: 0.85rem; color: var(--text-muted);
-            word-break: break-all; margin-bottom: 20px; position: relative; z-index: 1; width: 100%; transition: 0.2s;
-        }
-        @media (prefers-color-scheme: dark) { .btc-box { background: rgba(255,255,255,0.02); } }
-
-        /* ─── Reveal ─── */
-        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        /* ─── Footer ─── */
-        footer { padding: 72px 0 36px; border-top: 1px solid var(--border-color); margin-top: 50px; }
-        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; text-align: left; margin-bottom: 48px; }
-        .footer-brand .footer-logo-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-        .footer-brand .footer-logo-wrap img { max-height: 38px; border-radius: 50%; }
-        .footer-brand .footer-logo-wrap span { font-weight: 800; font-size: 1rem; }
-        .footer-brand p { color: var(--text-muted); font-size: 0.875rem; max-width: 280px; margin-bottom: 22px; font-weight: 300; line-height: 1.65; }
-        .footer-socials { display: flex; gap: 10px; flex-wrap: wrap; }
-        .social-icon { width: 40px; height: 40px; background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border-color); display: flex; justify-content: center; align-items: center; color: var(--text-muted); text-decoration: none; font-size: 15px; transition: all 0.25s; }
-        .social-icon:hover { background: var(--accent); border-color: var(--accent); color: white; transform: translateY(-3px); }
-        .footer-col h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 18px; }
-        .footer-col ul { list-style: none; }
-        .footer-col ul li { margin-bottom: 10px; }
-        .footer-col ul li a { text-decoration: none; color: var(--text-main); font-size: 0.875rem; font-weight: 400; opacity: 0.75; transition: all 0.2s; }
-        .footer-col ul li a:hover { opacity: 1; color: var(--accent); padding-left: 4px; }
-        .footer-bottom { padding-top: 28px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-        .footer-credit { font-size: 0.8rem; color: var(--text-muted); }
-
-        /* ─── Mobile ─── */
-        @media (max-width: 768px) {
-            .hero { padding-top: 145px; }
-            .main-header { top: 10px; width: 94%; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-            .footer-brand { grid-column: span 2; margin-bottom: 10px; }
-            .footer-bottom { flex-direction: column; text-align: center; }
-            .header-donate-btn span { display: none; }
-        }
-    </style>
 </head>
 <body>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
-    <div class="glass-grid"></div>
+  <header class="top-bar" id="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand" href="/" aria-label="Aura, vai alla home">
+        <img src="/images/aura.jpg" width="40" height="40" alt="">
+        <span class="brand-name">Aura</span>
+      </a>
+      <nav class="nav-bar" aria-label="Navigazione principale">
+        <ul role="list">
+          <li><a class="nav-bar-link" href="/"><span class="icon" aria-hidden="true">home</span><span>Home</span></a></li><li><a class="nav-bar-link" href="/progetti.html"><span class="icon" aria-hidden="true">apps</span><span>App e progetti</span></a></li><li><a class="nav-bar-link" href="/custom-sites/index.html"><span class="icon" aria-hidden="true">language</span><span>Siti web</span></a></li><li><a class="nav-bar-link" href="/staff.html"><span class="icon" aria-hidden="true">groups</span><span>Chi siamo</span></a></li><li><a class="nav-bar-link" href="/timeline.html"><span class="icon" aria-hidden="true">history</span><span>La storia</span></a></li><li><a class="nav-bar-link is-active" href="/dona.html" aria-current="page"><span class="icon icon-filled" aria-hidden="true">favorite</span><span>Dona</span></a></li><li><a class="nav-bar-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+        </ul>
+      </nav>
+      <div class="top-bar-actions">
+        <a class="btn btn-filled btn-s top-cta" href="https://apps.aurastudioitalia.it"><span class="btn-label">Inizia gratis</span></a>
+        <button type="button" class="icon-btn icon-btn-standard" id="menu-open" aria-label="Apri il menu" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><span class="icon" aria-hidden="true">menu</span></button>
+      </div>
+    </div>
+  </header>
 
-    <!-- Header -->
-    <header class="main-header" id="header">
-        <a class="logo" href="index.html">
-            <img src="images/aura.jpg" alt="Aura Logo">
-            <span class="logo-name">Aura</span>
-        </a>
-        <div class="header-right">
-            <a href="#donate-options" class="header-donate-btn" id="header-donate-btn">
-                <i class="fa-solid fa-heart"></i>
-                <span>Supportaci</span>
-            </a>
-            <button id="open-menu" class="menu-btn" aria-label="Apri menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <p class="title-l" id="drawer-title">Menu</p>
+      <button type="button" class="icon-btn icon-btn-standard" id="menu-close" aria-label="Chiudi il menu"><span class="icon" aria-hidden="true">close</span></button>
+    </div>
+    <nav aria-label="Menu completo">
+      <ul role="list" class="drawer-list">
+        <li><a class="drawer-link" href="/"><span class="icon" aria-hidden="true">home</span><span>Home</span></a></li><li><a class="drawer-link" href="/progetti.html"><span class="icon" aria-hidden="true">apps</span><span>App e progetti</span></a></li><li><a class="drawer-link" href="/custom-sites/index.html"><span class="icon" aria-hidden="true">language</span><span>Siti web</span></a></li><li><a class="drawer-link" href="/staff.html"><span class="icon" aria-hidden="true">groups</span><span>Chi siamo</span></a></li><li><a class="drawer-link" href="/timeline.html"><span class="icon" aria-hidden="true">history</span><span>La storia</span></a></li><li><a class="drawer-link is-active" href="/dona.html" aria-current="page"><span class="icon icon-filled" aria-hidden="true">favorite</span><span>Dona</span></a></li><li><a class="drawer-link" href="https://support.aurastudioitalia.it"><span class="icon" aria-hidden="true">support_agent</span><span>Supporto</span></a></li>
+      </ul>
+      <hr class="divider">
+      <p class="drawer-label">Altro</p>
+      <ul role="list" class="drawer-list">
+        <li><a class="drawer-link" href="/staffapp.html"><span class="icon" aria-hidden="true">work</span><span>Lavora con noi</span></a></li><li><a class="drawer-link" href="https://discord.gg/JQJyEuufU9"><span class="icon" aria-hidden="true">forum</span><span>Community su Discord</span></a></li><li><a class="drawer-link" href="https://github.com/AuraStudioItalia"><span class="icon" aria-hidden="true">code</span><span>Codice su GitHub</span></a></li><li><a class="drawer-link" href="https://privacy.aurastudioitalia.it"><span class="icon" aria-hidden="true">shield_person</span><span>Centro Privacy</span></a></li>
+      </ul>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn btn-filled btn-m" href="https://apps.aurastudioitalia.it"><span class="icon" aria-hidden="true">rocket_launch</span><span class="btn-label">Inizia gratis</span></a>
+    </div>
+  </dialog>
+<main id="contenuto" tabindex="-1">
+
+    <header class="page-hero wrap">
+      <div class="page-hero-copy">
+        <p class="kicker">Sostieni il progetto</p>
+        <h1 class="display">Aiutaci a tenere <span class="grad">Aura</span> gratuita</h1>
+        <p class="lead">Le app Aura non hanno abbonamenti né investitori. Ogni donazione va direttamente ai server, allo sviluppo di nuovi strumenti e alla crescita della community. Grazie per credere in noi e nell'open source.</p>
+        <div class="actions"><a class="btn btn-filled btn-l" href="#modi"><span class="icon" aria-hidden="true">favorite</span><span class="btn-label">Scegli come donare</span></a></div>
+      </div>
+      <div class="page-hero-art" aria-hidden="true">
+        <span class="hero-shape shape-clover4"></span>
+        <span class="hero-shape-icon"><span class="icon icon-filled" aria-hidden="true">favorite</span></span>
+      </div>
     </header>
 
-    <!-- Overlay -->
-    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <section class="section-tight wrap" id="modi" aria-labelledby="titolo-modi">
 
-    <!-- Sidebar -->
-    <nav id="sidebar" class="sidebar">
-        <div class="sidebar-header">
-            <span class="sidebar-brand">Aura</span>
-            <button id="close-menu" class="close-menu-btn">&times;</button>
+    <div class="section-head reveal">
+
+      <h2 id="titolo-modi" class="headline">Come donare</h2>
+      <p class="lead">Scegli il metodo che preferisci. Qualsiasi importo è benvenuto, anche il prezzo di un caffè.</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card card-primary donate reveal">
+        <span class="donate-icon"><svg class="brand-icon" viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"/></svg></span>
+        <h3 class="title-l">Dona con Ko-fi</h3>
+        <p>Il metodo più semplice: paghi con carta o PayPal e scegli tu l'importo. Anche un caffè fa la differenza.</p>
+        <div class="donate-actions">
+          <a class="btn btn-filled btn-l" href="https://ko-fi.com/aurastudioitalia"><span class="icon" aria-hidden="true">favorite</span><span class="btn-label">Vai su Ko-fi</span></a>
         </div>
-        <ul>
-            <li><a href="index.html">
-                <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
-                Home
-            </a></li>
-            <li><a href="https://apps.aurastudioitalia.it">
-                <span class="nav-icon"><i class="fa-solid fa-user"></i></span>
-                Account
-            </a></li>
-            <li><a href="staffapp.html">
-                <span class="nav-icon"><i class="fa-solid fa-briefcase"></i></span>
-                Lavora con noi
-            </a></li>
-            <li><a href="progetti.html">
-                <span class="nav-icon"><i class="fa-solid fa-cube"></i></span>
-                Servizi
-            </a></li>
-            <li><a href="https://support.aurastudioitalia.it">
-                <span class="nav-icon"><i class="fa-solid fa-headset"></i></span>
-                Supporto
-            </a></li>
-            <li><a href="custom-sites/index.html">
-                <span class="nav-icon"><i class="fa-solid fa-globe"></i></span>
-                Ordina il tuo sito web
-            </a></li>
-            <li><a href="https://github.com/madebyanto/aura-open-source-project" target="_blank">
-                <span class="nav-icon"><i class="fa-brands fa-github"></i></span>
-                Open Source
-            </a></li>
-        </ul>
-        <div class="sidebar-footer">
-            <a href="https://privacy.aurastudioitalia.it">Privacy</a>
+      </article>
+      <article class="card card-high donate reveal">
+        <span class="donate-icon donate-icon-btc"><svg class="brand-icon" viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"/></svg></span>
+        <h3 class="title-l">Dona in Bitcoin</h3>
+        <p>Per chi preferisce una donazione decentralizzata. Invia BTC a questo indirizzo dal tuo portafoglio:</p>
+        <p class="btc-label" id="btc-label">Indirizzo Bitcoin</p>
+        <code class="btc-address" aria-labelledby="btc-label">bc1qmc6tcq4n0hmlqklc5p0kgwjm09q9wqhq0fqjtj</code>
+        <div class="donate-actions">
+          <button class="btn btn-tonal btn-l" type="button" data-copy="bc1qmc6tcq4n0hmlqklc5p0kgwjm09q9wqhq0fqjtj" data-status="btc-status"><span class="icon" aria-hidden="true">content_copy</span><span class="btn-label">Copia l'indirizzo</span></button>
         </div>
-    </nav>
+        <p class="visually-hidden" id="btc-status" role="status" aria-live="polite"></p>
+      </article>
+    </div>
+  </section>
 
-    <main class="container">
+  <section class="section wrap" aria-labelledby="titolo-dove">
 
-        <!-- Hero -->
-        <section class="hero">
-            <div class="hero-badge">
-                <span class="hero-badge-dot"></span>
-                Sostieni il Progetto
-            </div>
-            <h1>Supporta <span class="highlight">Aura</span></h1>
-            <p>Ogni donazione va direttamente allo sviluppo di nuovi strumenti, ai server e alla crescita della nostra community. Grazie per credere in noi e nell'open source.</p>
-        </section>
+    <div class="section-head is-center reveal">
+      <p class="kicker">Trasparenza</p>
+      <h2 id="titolo-dove" class="headline">Dove va la tua donazione</h2>
+      <p class="lead">Aura non ha investitori: le donazioni coprono i costi che il lavoro volontario non può pagare.</p>
+    </div>
+    <ul class="grid grid-3" role="list">
+      <li class="card card-primary audience reveal">
+        <span class="audience-shape shape-cookie9" aria-hidden="true"><span class="icon icon-filled" aria-hidden="true">dns</span></span>
+        <h3 class="title-l">Server</h3>
+        <p>Tengono accese le app che usi ogni giorno e i tuoi dati al sicuro nel cloud.</p>
+      </li>
+      <li class="card card-tertiary audience reveal">
+        <span class="audience-shape shape-clover4" aria-hidden="true"><span class="icon icon-filled" aria-hidden="true">construction</span></span>
+        <h3 class="title-l">Nuovi strumenti</h3>
+        <p>Ci permettono di sviluppare nuove app e migliorare quelle che esistono già.</p>
+      </li>
+      <li class="card card-high audience reveal">
+        <span class="audience-shape shape-sunny" aria-hidden="true"><span class="icon icon-filled" aria-hidden="true">diversity_3</span></span>
+        <h3 class="title-l">Community</h3>
+        <p>Aiutano a far crescere la community e le iniziative che organizziamo insieme.</p>
+      </li>
+    </ul>
+  </section>
 
-        <!-- Options -->
-        <section id="donate-options">
-            <div class="card-grid reveal">
-                <!-- Ko-fi Card -->
-                <div class="card" style="border-color: rgba(240, 91, 255, 0.2);">
-                    <div class="card-icon">☕</div>
-                    <h3>Dona con Ko-fi</h3>
-                    <p>Il metodo più semplice e veloce. Puoi donare con carta o PayPal, scegliendo l'importo che preferisci. Anche un caffè fa la differenza!</p>
-                    <a href="https://ko-fi.com/aurastudioitalia" target="_blank" class="btn btn-primary" style="margin: 0; z-index: 1;">
-                        <i class="fa-solid fa-heart"></i> Vai su Ko-fi
-                    </a>
-                </div>
+  <section class="section wrap" aria-labelledby="titolo-altri-modi">
 
-                <!-- Bitcoin Card -->
-                <div class="card" style="border-color: rgba(247, 147, 26, 0.2);">
-                    <div class="card-icon" style="color: #F7931A;"><i class="fa-brands fa-btc"></i></div>
-                    <h3>Dona in Bitcoin</h3>
-                    <p>Accettiamo donazioni in Bitcoin per chi preferisce la decentralizzazione, la sicurezza della blockchain e la privacy.</p>
-                    
-                    <div class="btc-box" id="btc-address">bc1qmc6tcq4n0hmlqklc5p0kgwjm09q9wqhq0fqjtj</div>
-                    
-                    <button class="btn btn-secondary" id="copy-btc-btn" style="margin: 0; z-index: 1;">
-                        <i class="fa-regular fa-copy"></i> Copia Indirizzo
-                    </button>
-                </div>
-            </div>
-        </section>
+    <div class="section-head reveal">
 
-    </main>
+      <h2 id="titolo-altri-modi" class="headline">Altri modi per aiutarci</h2>
+      <p class="lead">Non serve per forza donare: anche il tuo tempo fa la differenza.</p>
+    </div>
+    <ul class="grid grid-3" role="list">
+      <li class="card card-filled reveal">
+        <span class="icon card-icon" aria-hidden="true">share</span>
+        <h3 class="title-m">Parla di Aura</h3>
+        <p>Consiglia le app a un amico o a un collega. Il passaparola è il modo in cui cresciamo.</p>
+      </li>
+      <li class="card card-filled reveal">
+        <span class="icon card-icon" aria-hidden="true">code</span>
+        <h3 class="title-m">Contribuisci al codice</h3>
+        <p>Segnala un problema o proponi una modifica su <a href="https://github.com/AuraStudioItalia">GitHub</a>.</p>
+      </li>
+      <li class="card card-filled reveal">
+        <span class="icon card-icon" aria-hidden="true">forum</span>
+        <h3 class="title-m">Dai il tuo parere</h3>
+        <p>Entra nella <a href="https://discord.gg/JQJyEuufU9">community su Discord</a> e raccontaci cosa migliorare.</p>
+      </li>
+    </ul>
+  </section>
+</main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <div class="footer-logo-wrap">
-                        <img src="images/aura.jpg" alt="Aura Logo">
-                        <span>Aura Studio Italia</span>
-                    </div>
-                    <p>Senti l'energia di Aura. Creiamo soluzioni digitali per connettere persone e semplificare la quotidianità.</p>
-                    <div class="footer-socials">
-                        <a href="https://discord.gg/JQJyEuufU9" class="social-icon"><i class="fa-brands fa-discord"></i></a>
-                        <a href="https://tiktok.com/@aurastudio.italia" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
-                        <a href="https://instagram.com/aurastudio.italia" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://youtube.com/@aurastudio.italia" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="https://github.com/madebyanto/aura-open-source-project" target="_blank" class="social-icon"><i class="fa-brands fa-github"></i></a>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Servizi</h4>
-                    <ul>
-                        <li><a href="https://apps.aurastudioitalia.it">Launchboard</a></li>
-                        <li><a href="https://nyra.aurastudioitalia.it">Nyra AI</a></li>
-                        <li><a href="progetti.html">Tutti i Progetti</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Risorse</h4>
-                    <ul>
-                        <li><a href="timeline.html">La nostra Storia</a></li>
-                        <li><a href="staffapp.html">Lavora con noi</a></li>
-                        <li><a href="https://support.aurastudioitalia.it">Supporto</a></li>
-                        <li><a href="staff.html">Lo staff</a></li>
-                        <li><a href="https://github.com/madebyanto/aura-open-source-project" target="_blank">GitHub</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Legale</h4>
-                    <ul>
-                        <li><a href="https://privacy.aurastudioitalia.it">Centro Privacy</a></li>
-                        <li><a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a></li>
-                        <li><a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p class="footer-credit">© 2026 Aura Studio Italia &bull; Multi-Sede (Eboli, Conversano) &bull; <a href="https://github.com/madebyanto/aura-open-source-project" target="_blank" style="color: #58a6ff; text-decoration: none;"><i class="fa-brands fa-github"></i> Open Source</a></p>
-                <p class="footer-credit" style="opacity: 0.5;">v1.4 &bull; <span id="gpu-info"></span></p>
-            </div>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/images/aura.jpg" width="40" height="40" alt="">
+            <span class="brand-name">Aura Studio Italia</span>
+          </a>
+          <p>Un collettivo di giovani sviluppatori italiani. Creiamo app gratuite e open source per semplificare la vita di tutti i giorni.</p>
+          <ul class="socials" role="list" aria-label="Aura sui social">
+            <li><a class="icon-btn icon-btn-tonal" href="https://discord.gg/JQJyEuufU9" aria-label="Discord"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://instagram.com/aurastudio.italia" aria-label="Instagram"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://tiktok.com/@aurastudio.italia" aria-label="TikTok"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://youtube.com/@aurastudio.italia" aria-label="YouTube"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li><li><a class="icon-btn icon-btn-tonal" href="https://github.com/AuraStudioItalia" aria-label="GitHub"><svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+          </ul>
         </div>
-    </footer>
 
-    <script>
-        // ─── COPY BTC ADDRESS ───
-        const copyBtn = document.getElementById('copy-btc-btn');
-        const btcAddress = "bc1qmc6tcq4n0hmlqklc5p0kgwjm09q9wqhq0fqjtj";
-
-        copyBtn.addEventListener('click', () => {
-            navigator.clipboard.writeText(btcAddress).then(() => {
-                copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copiato!';
-                copyBtn.style.color = '#25D366';
-                copyBtn.style.borderColor = '#25D366';
-                
-                setTimeout(() => {
-                    copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copia Indirizzo';
-                    copyBtn.style.color = '';
-                    copyBtn.style.borderColor = '';
-                }, 2500);
-            }).catch(err => {
-                console.error('Errore durante la copia', err);
-            });
-        });
-
-        // ─── SIDEBAR ───
-        const sidebar = document.getElementById('sidebar');
-        const overlay = document.getElementById('sidebar-overlay');
-        const openBtn  = document.getElementById('open-menu');
-        const closeBtn = document.getElementById('close-menu');
-
-        function openSidebar() {
-            sidebar.classList.add('open');
-            overlay.classList.add('visible');
-            openBtn.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeSidebar() {
-            sidebar.classList.remove('open');
-            overlay.classList.remove('visible');
-            openBtn.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        openBtn.addEventListener('click', openSidebar);
-        closeBtn.addEventListener('click', closeSidebar);
-        overlay.addEventListener('click', closeSidebar);
-        document.querySelectorAll('.sidebar a').forEach(l => l.addEventListener('click', closeSidebar));
-
-        // Header scroll
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', () => {
-            header.classList.toggle('scrolled', window.scrollY > 40);
-        }, { passive: true });
-
-        // Scroll reveal
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    e.target.classList.add('visible');
-                    observer.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        // WebGL Info
-        (function() {
-            const canvas = document.createElement('canvas');
-            const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-            const info = gl ? gl.getExtension('WEBGL_debug_renderer_info') : null;
-            document.getElementById('gpu-info').textContent =
-                info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'Standard Rendering';
-        })();
-    </script>
+        <nav class="footer-col" aria-labelledby="footer-col-0">
+          <h2 class="title-s" id="footer-col-0">Servizi</h2>
+          <ul role="list">
+            <li><a href="https://apps.aurastudioitalia.it">Launchboard</a></li><li><a href="https://nyra.aurastudioitalia.it/app/">Nyra AI</a></li><li><a href="/progetti.html">Tutte le app</a></li><li><a href="/custom-sites/index.html">Ordina il tuo sito web</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-1">
+          <h2 class="title-s" id="footer-col-1">Aura</h2>
+          <ul role="list">
+            <li><a href="/timeline.html">La nostra storia</a></li><li><a href="/staff.html">Lo staff</a></li><li><a href="/staffapp.html">Lavora con noi</a></li><li><a href="/dona.html">Sostienici</a></li><li><a href="https://support.aurastudioitalia.it">Supporto</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-2">
+          <h2 class="title-s" id="footer-col-2">Legale</h2>
+          <ul role="list">
+            <li><a href="https://privacy.aurastudioitalia.it">Centro Privacy</a></li><li><a href="https://privacy.aurastudioitalia.it/tos.html">Termini di Servizio</a></li><li><a href="https://privacy.aurastudioitalia.it/privacypolicy.html">Privacy Policy</a></li><li><a href="/extras/rules.html">Regolamento AuraVerse</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Aura Studio Italia · Codice aperto con licenze GNU</p>
+        <p>v2.0</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

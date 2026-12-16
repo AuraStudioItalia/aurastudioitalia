@@ -1,0 +1,13 @@
+{
+  "name": "aurastudioitalia",
+  "private": true,
+  "description": "Sito web di Aura Studio Italia",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
